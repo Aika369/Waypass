@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Waypass checks the official rules of scholarships and programmes against your profile, explains why you qualify or not, and helps you prepare the application.">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
+<title>Waypass</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Onest:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: single scrolling site; hero pairs a headline with a live verdict card, then checker, steps, principles, pricing, partners, waitlist */
+:root{
+  --bg:#f4f6f8; --surface:#ffffff; --ink:#111c26; --muted:#56636f; --line:#d8dee5;
+  --accent:#1b5a8a; --accent-ink:#ffffff; --accent-soft:#e2ecf5;
+  --ok:#1d7849; --ok-soft:#e0f2e8; --warn:#956000; --warn-soft:#faefd8; --no:#a23838; --no-soft:#f7e3e3;
+  --f-display:"Unbounded",system-ui,sans-serif; --f-body:"Onest",system-ui,sans-serif; --f-mono:"JetBrains Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0e151c; --surface:#151f29; --ink:#e7edf3; --muted:#9ba8b5; --line:#283644;
+  --accent:#72b3e6; --accent-ink:#0b1620; --accent-soft:#1a3246;
+  --ok:#5ccd90; --ok-soft:#14301f; --warn:#e6b257; --warn-soft:#372a11; --no:#ee8888; --no-soft:#391c1c; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e151c; --surface:#151f29; --ink:#e7edf3; --muted:#9ba8b5; --line:#283644;
+  --accent:#72b3e6; --accent-ink:#0b1620; --accent-soft:#1a3246;
+  --ok:#5ccd90; --ok-soft:#14301f; --warn:#e6b257; --warn-soft:#372a11; --no:#ee8888; --no-soft:#391c1c; color-scheme:dark}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.55}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+a{color:var(--accent)}
+.in{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+section{padding-block:64px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0}
+h2{font-size:clamp(24px,3.2vw,34px);font-weight:700;letter-spacing:-.01em}
+h3{font-size:16px;font-weight:500}
+.lead{color:var(--muted);max-width:62ch;margin:12px 0 0}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+
+/* nav */
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .in{display:flex;align-items:center;gap:20px;min-height:60px;flex-wrap:wrap}
+.logo{font-family:var(--f-display);font-weight:700;font-size:20px;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo svg{flex:none}
+.links{display:flex;gap:18px;margin-left:auto;flex-wrap:wrap}
+.links a{color:var(--ink);text-decoration:none;font-size:14px;font-weight:500}
+.links a:hover{color:var(--accent)}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang button{font:inherit;font-size:13px;font-weight:600;border:0;background:transparent;color:var(--muted);padding:5px 11px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+@media (max-width:720px){.links{display:none}.lang{margin-left:auto}}
+
+/* hero */
+.hero{padding-block:56px 40px}
+.hero .in{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+@media (max-width:880px){.hero .in{grid-template-columns:1fr;gap:32px}}
+.hero h1{font-size:clamp(34px,5.4vw,60px);font-weight:700;line-height:1.05;letter-spacing:-.02em}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p{font-size:18px;color:var(--muted);max-width:52ch;margin:20px 0 28px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{font:inherit;font-weight:600;font-size:15px;border-radius:8px;padding:12px 20px;text-decoration:none;cursor:pointer;border:1px solid var(--accent);display:inline-flex;align-items:center}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.verdict{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;display:grid;gap:12px;box-shadow:0 18px 40px -24px rgba(17,28,38,.35)}
+.v-top{display:flex;justify-content:space-between;gap:10px;align-items:start}
+.v-title{font-weight:600}
+.v-org{font-size:13px;color:var(--muted)}
+.days{font-family:var(--f-mono);font-size:13px;color:var(--muted)}
+.sample-tag{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+
+/* shared result bits */
+.pill{font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.p-ok{background:var(--ok-soft);color:var(--ok)}.p-warn{background:var(--warn-soft);color:var(--warn)}.p-no{background:var(--no-soft);color:var(--no)}
+ul.crit{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:14px}
+ul.crit li{display:grid;grid-template-columns:20px 1fr;gap:6px}
+.m{font-family:var(--f-mono);font-weight:500}
+.m.pass{color:var(--ok)}.m.fail{color:var(--no)}.m.unknown{color:var(--warn)}
+.ask{background:var(--warn-soft);border-radius:6px;padding:8px 10px;font-size:13px}
+.src{font-size:12px;color:var(--muted)}
+
+/* checker */
+.checker{background:var(--surface);border-block:1px solid var(--line)}
+.chk{display:grid;grid-template-columns:300px 1fr;gap:28px;margin-top:28px;align-items:start}
+@media (max-width:880px){.chk{grid-template-columns:1fr}}
+form.prof{display:grid;gap:12px;min-width:0}
+.field{display:grid;gap:4px}
+label{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+input,select{font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px 10px;width:100%;box-sizing:border-box}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cb{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--ink);text-transform:none;letter-spacing:0}
+.cb input{width:auto}
+.hint{font-size:13px;color:var(--muted);margin:0}
+.results{min-width:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.tab{font:inherit;font-weight:600;font-size:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:7px 14px;cursor:pointer;display:flex;gap:8px;align-items:center}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.count{font-family:var(--f-mono);font-size:12px}
+.list{display:grid;gap:12px}
+.card{border:1px solid var(--line);border-radius:10px;padding:16px;background:var(--bg);display:grid;gap:10px}
+.c-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.c-title{font-weight:600;margin:0}
+.facts{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:13px;color:var(--muted)}
+.facts b{color:var(--ink);font-weight:500}
+.empty{color:var(--muted);padding:24px;text-align:center;border:1px dashed var(--line);border-radius:10px}
+.disclaim{font-size:13px;color:var(--muted);margin-top:16px}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:32px;counter-reset:s;list-style:none;padding:0}
+@media (max-width:880px){.steps{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.steps{grid-template-columns:1fr}}
+.steps li{display:grid;gap:8px;align-content:start;border-top:2px solid var(--ink);padding-top:14px}
+.steps li::before{counter-increment:s;content:counter(s);font-family:var(--f-mono);font-size:13px;color:var(--accent)}
+.steps p{margin:0;color:var(--muted);font-size:15px}
+
+/* principles */
+.princ{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 32px;margin-top:32px}
+@media (max-width:880px){.princ{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.princ{grid-template-columns:1fr}}
+.princ div{display:grid;gap:6px;align-content:start}
+.princ p{margin:0;color:var(--muted);font-size:15px}
+.mark{font-family:var(--f-mono);color:var(--ok);font-size:14px}
+
+/* pricing */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:32px}
+@media (max-width:880px){.plans{grid-template-columns:1fr}}
+.plan{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px;display:grid;gap:10px;align-content:start}
+.plan.main{border-color:var(--accent)}
+.price{font-family:var(--f-display);font-size:26px;font-weight:700}
+.price small{font-family:var(--f-body);font-size:14px;font-weight:400;color:var(--muted)}
+.plan ul{margin:0;padding-left:18px;color:var(--muted);font-size:15px;display:grid;gap:4px}
+.fine{font-size:13px;color:var(--muted);margin-top:16px;max-width:70ch}
+
+/* partners */
+.partners{background:var(--ink);color:var(--bg)}
+.partners h2,.partners h3{color:var(--bg)}
+.partners .eyebrow{color:var(--bg);opacity:.7}
+.partners .lead,.partners p{color:color-mix(in srgb,var(--bg) 75%,var(--ink))}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:28px}
+@media (max-width:880px){.pgrid{grid-template-columns:1fr}}
+.pgrid div{display:grid;gap:6px;align-content:start;border-top:1px solid color-mix(in srgb,var(--bg) 30%,var(--ink));padding-top:14px}
+.pgrid p{margin:0;font-size:15px}
+
+/* waitlist */
+.wait{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+@media (max-width:880px){.wait{grid-template-columns:1fr}}
+form.wl{display:grid;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px;min-width:0}
+.ok-msg{background:var(--ok-soft);color:var(--ok);border-radius:8px;padding:10px 12px;font-size:14px}
+
+footer{border-top:1px solid var(--line);padding-block:32px;font-size:13px;color:var(--muted)}
+footer .in{display:grid;gap:10px}
+.sdg{display:flex;gap:8px;flex-wrap:wrap}
+.sdg span{font-family:var(--f-mono);border:1px solid var(--line);border-radius:4px;padding:2px 8px;font-size:12px}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <div class="in">
+    <a class="logo" href="#top" aria-label="Waypass">
+      <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="1" y="1" width="24" height="24" rx="7" fill="var(--accent)"/><path d="M7 13.5l4 4 8-9" stroke="var(--accent-ink)" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Waypass
+    </a>
+    <div class="links">
+      <a href="#check" data-i="nav_check"></a>
+      <a href="opportunities.html" data-i="nav_opps"></a>
+      <a href="profile.html" data-i="nav_prof"></a>
+      <a href="#how" data-i="nav_how"></a>
+      <a href="#pricing" data-i="nav_price"></a>
+      <a href="#partners" data-i="nav_part"></a>
+    </div>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-l="en">EN</button><button type="button" data-l="ru">RU</button><button type="button" data-l="kk">KZ</button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="in">
+    <div>
+      <h1 data-i="hero_h" data-html></h1>
+      <p data-i="hero_p"></p>
+      <div class="btns">
+        <a class="btn primary" href="#check" data-i="hero_cta"></a>
+        <a class="btn ghost" href="#waitlist" data-i="hero_cta2"></a>
+      </div>
+    </div>
+    <div class="verdict" aria-label="Example result">
+      <span class="sample-tag" data-i="sample_tag"></span>
+      <div class="v-top">
+        <div><div class="v-title">Steppe Master's Scholarship</div><div class="v-org">Example Foundation · Germany</div></div>
+        <span class="pill p-warn" data-i="b_maybe"></span>
+      </div>
+      <div class="days" data-i="hero_days"></div>
+      <ul class="crit">
+        <li><span class="m pass">✓</span><span data-i="hc1"></span></li>
+        <li><span class="m pass">✓</span><span data-i="hc2"></span></li>
+        <li><span class="m pass">✓</span><span data-i="hc3"></span></li>
+        <li><span class="m unknown">?</span><span data-i="hc4"></span></li>
+      </ul>
+      <div class="ask" data-i="hc_ask"></div>
+      <div class="src" data-i="hc_src"></div>
+    </div>
+  </div>
+</header>
+
+<section class="checker" id="check">
+  <div class="in">
+    <p class="eyebrow" data-i="chk_eye"></p>
+    <h2 data-i="chk_h"></h2>
+    <p class="lead" data-i="chk_p"></p>
+    <div class="chk">
+      <form class="prof" id="profile">
+        <div class="field"><label for="cit" data-i="f_cit"></label>
+          <select id="cit"></select></div>
+        <div class="field"><label for="res" data-i="f_res"></label>
+          <select id="res"></select></div>
+        <div class="row2">
+          <div class="field"><label for="deg" data-i="f_deg"></label><select id="deg"></select></div>
+          <div class="field"><label for="gy" data-i="f_gy"></label><input id="gy" type="number" value="2023" min="1990" max="2030"></div>
+        </div>
+        <div class="row2">
+          <div class="field"><label for="gpa" data-i="f_gpa"></label><input id="gpa" type="number" step="0.01" value="3.4" min="0" max="4"></div>
+          <div class="field"><label for="age" data-i="f_age"></label><input id="age" type="number" value="24" min="14" max="80"></div>
+        </div>
+        <div class="row2">
+          <div class="field"><label for="ielts">IELTS</label><input id="ielts" type="number" step="0.5" value="7" min="0" max="9"></div>
+          <div class="field"><label for="work" data-i="f_work"></label><input id="work" type="number" value="18" min="0"></div>
+        </div>
+        <label class="cb"><input type="checkbox" id="workConf" checked><span data-i="f_workc"></span></label>
+        <label class="cb"><input type="checkbox" id="gpaConf" checked><span data-i="f_gpac"></span></label>
+        <p class="hint" data-i="f_hint"></p>
+      </form>
+      <div class="results">
+        <div class="tabs" role="tablist" id="tabs"></div>
+        <div class="list" id="list"></div>
+        <p class="disclaim" data-i="chk_disc"></p>
+        <p><a href="opportunities.html" data-i="chk_more"></a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="in">
+    <p class="eyebrow" data-i="how_eye"></p>
+    <h2 data-i="how_h"></h2>
+    <ol class="steps">
+      <li><h3 data-i="s1h"></h3><p data-i="s1p"></p></li>
+      <li><h3 data-i="s2h"></h3><p data-i="s2p"></p></li>
+      <li><h3 data-i="s3h"></h3><p data-i="s3p"></p></li>
+      <li><h3 data-i="s4h"></h3><p data-i="s4p"></p></li>
+    </ol>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="in">
+    <p class="eyebrow" data-i="pr_eye"></p>
+    <h2 data-i="pr_h"></h2>
+    <div class="princ">
+      <div><span class="mark">source + date</span><h3 data-i="p1h"></h3><p data-i="p1p"></p></div>
+      <div><span class="mark">? ≠ ✓</span><h3 data-i="p2h"></h3><p data-i="p2p"></p></div>
+      <div><span class="mark">your voice</span><h3 data-i="p3h"></h3><p data-i="p3p"></p></div>
+      <div><span class="mark">export · delete</span><h3 data-i="p4h"></h3><p data-i="p4p"></p></div>
+      <div><span class="mark">no autopilot</span><h3 data-i="p5h"></h3><p data-i="p5p"></p></div>
+      <div><span class="mark">no guarantees</span><h3 data-i="p6h"></h3><p data-i="p6p"></p></div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing" style="background:var(--surface);border-block:1px solid var(--line)">
+  <div class="in">
+    <p class="eyebrow" data-i="pc_eye"></p>
+    <h2 data-i="pc_h"></h2>
+    <p class="lead" data-i="pc_p"></p>
+    <div class="plans">
+      <div class="plan"><h3 data-i="pl1"></h3><div class="price" data-i="pl1p" data-html></div><ul data-i="pl1l" data-html></ul></div>
+      <div class="plan"><h3 data-i="pl2"></h3><div class="price" data-i="pl2p" data-html></div><ul data-i="pl2l" data-html></ul></div>
+      <div class="plan main"><h3 data-i="pl3"></h3><div class="price" data-i="pl3p" data-html></div><ul data-i="pl3l" data-html></ul></div>
+    </div>
+    <p class="fine" data-i="pc_fine"></p>
+  </div>
+</section>
+
+<section class="partners" id="partners">
+  <div class="in">
+    <p class="eyebrow" data-i="pa_eye"></p>
+    <h2 data-i="pa_h"></h2>
+    <div class="pgrid">
+      <div><h3 data-i="pa1h"></h3><p data-i="pa1p"></p></div>
+      <div><h3 data-i="pa2h"></h3><p data-i="pa2p"></p></div>
+      <div><h3 data-i="pa3h"></h3><p data-i="pa3p"></p></div>
+    </div>
+  </div>
+</section>
+
+<section id="waitlist">
+  <div class="in wait">
+    <div>
+      <p class="eyebrow" data-i="w_eye"></p>
+      <h2 data-i="w_h"></h2>
+      <p class="lead" data-i="w_p"></p>
+    </div>
+    <form class="wl" id="wl">
+      <div class="field"><label for="wname" data-i="w_name"></label><input id="wname" autocomplete="name" required></div>
+      <div class="field"><label for="wcontact" data-i="w_contact"></label><input id="wcontact" required></div>
+      <div class="field"><label for="wgoal" data-i="w_goal"></label><select id="wgoal"></select></div>
+      <button class="btn primary" type="submit" data-i="w_btn"></button>
+      <div class="ok-msg" id="wok" hidden data-i="w_ok"></div>
+      <p class="hint" data-i="w_note"></p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="in">
+    <div class="sdg"><span>SDG 4</span><span>SDG 8</span><span>SDG 10</span><span>SDG 17</span></div>
+    <div data-i="ft_mission"></div>
+    <div data-i="ft_legal"></div>
+    <div>© 2026 Waypass</div>
+  </div>
+</footer>
+
+<script type="module">
+import { evaluateAll } from './js/engine.js';
+import { line, ask, countryName, formatDate } from './js/explain.js';
+const T={
+en:{
+ nav_opps:"Opportunities",nav_prof:"My profile",chk_more:"Match every opportunity against your full profile →",stale:"Last checked over 30 days ago. Confirm on the official site.",load_err:"The example programmes could not be loaded. Reload the page.",
+ nav_check:"Check eligibility",nav_how:"How it works",nav_price:"Pricing",nav_part:"For partners",
+ hero_h:"Know if you qualify <em>before</em> you apply.",
+ hero_p:"Waypass reads the official rules of scholarships and programmes, checks them against your profile, and tells you why you qualify or not, with the source. Then it helps you prepare the application before the deadline.",
+ hero_cta:"Check my eligibility",hero_cta2:"Join the pilot",sample_tag:"Example result · fictional programme",
+ hero_days:"Deadline 15 Dec 2026 · full funding",
+ hc1:"Citizenship: on the list of eligible countries",hc2:"Bachelor's degree, graduated within 6 years",hc3:"IELTS 7.0 meets the 6.5 minimum",
+ hc4:"Work experience: 24 months required, 18 confirmed",hc_ask:"Confirm your internship (6 months) to get a final answer.",hc_src:"Source: official call page · checked 20 Oct 2026",
+ chk_eye:"Try it",chk_h:"See the eligibility engine at work",chk_p:"Change your details and watch programmes move between the three groups. Each result lists every requirement and the reason.",
+ f_cit:"Citizenship",f_res:"Country of residence",f_deg:"Degree",f_gy:"Graduation year",f_gpa:"GPA (out of 4)",f_age:"Age",f_work:"Work, months",
+ f_workc:"Work experience confirmed by a document",f_gpac:"GPA confirmed by a transcript",
+ f_hint:"Empty or unconfirmed fields count as unknown. An unknown requirement never gives “I qualify”.",
+ chk_disc:"These six programmes are fictional and show how the logic works. In the product, every programme comes from its official source with the date it was checked.",
+ b_yes:"I qualify",b_maybe:"Need to clarify",b_no:"Not eligible",
+ l_cit:"Citizenship",l_res:"Country of residence",l_deg:"Degree level",l_gy:"Years since graduation",l_gpa:"GPA",l_age:"Age",l_ielts:"IELTS",l_work:"Work experience, months",
+ r_allowed:"allowed: ",r_notin:"must not be: ",r_min:"minimum ",r_max:"at most ",r_lvl:"required at least: ",r_outof:" out of 4",
+ unk:"unknown",ask_field:"Add “{f}” to your profile.",ask_work:"{n} months in your profile, but not confirmed. Upload a letter from your employer.",ask_gpa:"GPA {n} entered, but not confirmed. Upload your transcript.",
+ closed:"Applications closed: the deadline passed on ",funding:"Funding",costs:"Your costs",left:"Deadline in",days:"days",closedw:"closed",source:"Source",checked:"checked",
+ empty:"Nothing here yet. Change your profile to see how results move.",
+ deg1:"College",deg2:"Bachelor's",deg3:"Master's",none:"Not specified",
+ how_eye:"How it works",how_h:"From one profile to a finished application",
+ s1h:"Build your profile",s1p:"Upload your CV. Waypass pulls out the facts, and you confirm each one before it is used.",
+ s2h:"Get explained matches",s2p:"Three groups: qualify, need to clarify, not eligible. Each with funding, your costs and days to the deadline.",
+ s3h:"Follow your plan",s3p:"A checklist of documents with dates counted back from the deadline, and reminders in Telegram or email.",
+ s4h:"Submit on the official site",s4p:"Prepare your CV and letters in your own voice, run the final check, then submit where the organiser asks.",
+ pr_eye:"Our rules",pr_h:"Built to be trusted with your future",
+ p1h:"Every answer has a source",p1p:"Each requirement links to the official page and shows when we last checked it.",
+ p2h:"Unknown is not “yes”",p2p:"If a key fact is missing, we ask you instead of guessing.",
+ p3h:"Your story, your words",p3p:"We never invent achievements. Drafts use only facts you confirmed, and we show each organiser's rules on AI use.",
+ p4h:"Your data stays yours",p4p:"You decide what is shared. Download or delete everything at any time.",
+ p5h:"You press submit",p5p:"Nothing is sent without your review and clear confirmation.",
+ p6h:"Honest about chances",p6p:"Meeting the rules is not winning. We show eligibility and application strength separately.",
+ pc_eye:"Pricing",pc_h:"Finding opportunities is free. Always.",pc_p:"You pay only for help preparing documents. Free full access for students through partner schools and NGOs.",
+ pl1:"Free",pl1p:"$0",pl1l:"<li>Profile and CV import</li><li>All matches with explanations</li><li>Application plan and reminders</li><li>One CV check</li>",
+ pl2:"One document",pl2p:"$6–10 <small>/ ~2,990–4,990 ₸</small>",pl2l:"<li>CV or motivation letter for one goal</li><li>Guided interview and draft</li><li>3 revisions and final check</li>",
+ pl3:"Season pass",pl3p:"$20–30 <small>/ ~9,900–14,900 ₸</small>",pl3l:"<li>All documents for 3 programmes</li><li>4 months of access</li><li>Word and format limit checks</li>",
+ pc_fine:"Pilot prices. They may change after testing. No hidden fees: you see the price and what you get before you pay.",
+ pa_eye:"For partners",pa_h:"Work with us to widen access",
+ pa1h:"Universities and schools",pa1p:"Give students full access, see anonymised progress reports, and spot who needs advisor time.",
+ pa2h:"NGOs and foundations",pa2p:"Sponsor season passes for students from rural areas and low-income families, and measure the reach.",
+ pa3h:"Programme organisers",pa3p:"Share your rules in a structured form and receive more applications that meet them.",
+ w_eye:"Pilot",w_h:"Join the first group",w_p:"The pilot starts in Kazakhstan with funded master's programmes abroad, then opens to more countries.",
+ w_name:"Name",w_contact:"Email or Telegram",w_goal:"I am",w_btn:"Join the waitlist",
+ w_ok:"Thank you! In this preview your details were not saved.",w_note:"Preview site: sign-ups are not stored yet.",
+ g1:"Finishing my bachelor's",g2:"A graduate",g3:"A school, university or NGO",
+ ft_mission:"Waypass exists to close the gap in access to international opportunities between people with different incomes, and between cities and villages.",
+ ft_legal:"Waypass is independent and is not affiliated with or endorsed by any scholarship programme, university or organisation mentioned. Programme rules change: always confirm on the official website."
+},
+ru:{
+ nav_opps:"Возможности",nav_prof:"Мой профиль",chk_more:"Сопоставить все возможности с полным профилем →",stale:"Проверено более 30 дней назад. Уточните на официальном сайте.",load_err:"Не удалось загрузить примеры программ. Обновите страницу.",
+ nav_check:"Проверить допуск",nav_how:"Как это работает",nav_price:"Цены",nav_part:"Партнёрам",
+ hero_h:"Узнайте, проходите ли вы, <em>до</em> подачи заявки.",
+ hero_p:"Waypass читает официальные правила стипендий и программ, сверяет их с вашим профилем и объясняет, почему вы проходите или нет, со ссылкой на источник. Затем помогает подготовить заявку до дедлайна.",
+ hero_cta:"Проверить мой допуск",hero_cta2:"Записаться в пилот",sample_tag:"Пример результата · программа вымышлена",
+ hero_days:"Дедлайн 15.12.2026 · полное финансирование",
+ hc1:"Гражданство: в списке допустимых стран",hc2:"Диплом бакалавра, выпуск не позже 6 лет назад",hc3:"IELTS 7,0 — выше минимума 6,5",
+ hc4:"Опыт работы: нужно 24 мес., подтверждено 18",hc_ask:"Подтвердите стажировку (6 мес.), чтобы получить точный ответ.",hc_src:"Источник: официальная страница конкурса · проверено 20.10.2026",
+ chk_eye:"Попробуйте",chk_h:"Движок допуска в работе",chk_p:"Меняйте данные и смотрите, как программы переходят между тремя группами. В каждом результате — все требования и причины.",
+ f_cit:"Гражданство",f_res:"Страна проживания",f_deg:"Диплом",f_gy:"Год выпуска",f_gpa:"GPA (из 4)",f_age:"Возраст",f_work:"Опыт, мес.",
+ f_workc:"Опыт подтверждён документом",f_gpac:"GPA подтверждён транскриптом",
+ f_hint:"Пустое или неподтверждённое поле считается неизвестным. Неизвестный критерий никогда не даёт «подхожу».",
+ chk_disc:"Эти шесть программ вымышлены и показывают логику. В продукте каждая программа берётся из официального источника с датой проверки.",
+ b_yes:"Подхожу",b_maybe:"Нужно уточнить",b_no:"Не подхожу",
+ l_cit:"Гражданство",l_res:"Страна проживания",l_deg:"Уровень диплома",l_gy:"Лет с выпуска",l_gpa:"GPA",l_age:"Возраст",l_ielts:"IELTS",l_work:"Опыт работы, мес.",
+ r_allowed:"допустимо: ",r_notin:"не должна быть: ",r_min:"минимум ",r_max:"не более ",r_lvl:"нужно не ниже: ",r_outof:" из 4",
+ unk:"неизвестно",ask_field:"Укажите поле «{f}» в профиле.",ask_work:"В профиле {n} мес., но опыт не подтверждён. Загрузите справку с места работы.",ask_gpa:"GPA {n} указан, но не подтверждён. Загрузите транскрипт.",
+ closed:"Приём закрыт: дедлайн прошёл ",funding:"Покрытие",costs:"Ваши расходы",left:"До дедлайна",days:"дн.",closedw:"закрыто",source:"Источник",checked:"проверено",
+ empty:"Здесь пока пусто. Измените профиль, чтобы увидеть, как меняется результат.",
+ deg1:"Колледж",deg2:"Бакалавр",deg3:"Магистр",none:"Не указано",
+ how_eye:"Как это работает",how_h:"От одного профиля до готовой заявки",
+ s1h:"Создайте профиль",s1p:"Загрузите CV. Waypass извлечёт факты, а вы подтвердите каждый, прежде чем он будет использован.",
+ s2h:"Получите объяснённые совпадения",s2p:"Три группы: подхожу, нужно уточнить, не подхожу. С суммой покрытия, вашими расходами и днями до дедлайна.",
+ s3h:"Следуйте плану",s3p:"Чек-лист документов со сроками от дедлайна и напоминания в Telegram или на почту.",
+ s4h:"Подайте на официальном сайте",s4p:"Подготовьте CV и письма своим голосом, пройдите финальную проверку и подайте там, где просит организатор.",
+ pr_eye:"Наши правила",pr_h:"Сервис, которому можно доверить своё будущее",
+ p1h:"У каждого ответа есть источник",p1p:"Каждое требование ведёт на официальную страницу и показывает дату последней проверки.",
+ p2h:"«Неизвестно» — не «да»",p2p:"Если не хватает важного факта, мы спрашиваем вас, а не угадываем.",
+ p3h:"Ваша история, ваши слова",p3p:"Мы не выдумываем достижения. Черновики строятся только на подтверждённых вами фактах, а правила организатора об AI видны заранее.",
+ p4h:"Ваши данные — ваши",p4p:"Вы решаете, чем делиться. Скачать или удалить всё можно в любой момент.",
+ p5h:"Отправляете вы",p5p:"Ничего не уходит без вашего просмотра и явного подтверждения.",
+ p6h:"Честно о шансах",p6p:"Соответствие правилам — ещё не победа. Допуск и сила заявки показаны отдельно.",
+ pc_eye:"Цены",pc_h:"Поиск возможностей бесплатен. Всегда.",pc_p:"Платите только за помощь с документами. Для студентов партнёрских школ и НКО — полный доступ бесплатно.",
+ pl1:"Бесплатно",pl1p:"0 ₸",pl1l:"<li>Профиль и импорт CV</li><li>Все совпадения с объяснением</li><li>План заявки и напоминания</li><li>Одна проверка CV</li>",
+ pl2:"Один документ",pl2p:"2 990–4 990 ₸ <small>/ $6–10</small>",pl2l:"<li>CV или мотивационное письмо под одну цель</li><li>Интервью-конструктор и черновик</li><li>3 итерации и финальная проверка</li>",
+ pl3:"Пакет «Сезон»",pl3p:"9 900–14 900 ₸ <small>/ $20–30</small>",pl3l:"<li>Все документы для 3 программ</li><li>Доступ на 4 месяца</li><li>Проверка лимитов слов и формата</li>",
+ pc_fine:"Цены пилота. Они могут измениться после тестирования. Без скрытых платежей: цена и результат видны до оплаты.",
+ pa_eye:"Партнёрам",pa_h:"Расширяем доступ вместе",
+ pa1h:"Вузы и школы",pa1p:"Полный доступ для студентов, обезличенные отчёты о прогрессе и видно, кому нужна помощь консультанта.",
+ pa2h:"НКО и фонды",pa2p:"Оплачивайте пакеты для студентов из сёл и малообеспеченных семей и измеряйте охват.",
+ pa3h:"Организаторы программ",pa3p:"Передайте правила в структурированном виде и получайте больше заявок, которые им соответствуют.",
+ w_eye:"Пилот",w_h:"Войдите в первую группу",w_p:"Пилот стартует в Казахстане с финансируемыми магистерскими программами за рубежом, затем открывается для других стран.",
+ w_name:"Имя",w_contact:"Email или Telegram",w_goal:"Я",w_btn:"Записаться",
+ w_ok:"Спасибо! В этой демо-версии данные не сохранены.",w_note:"Демо-сайт: заявки пока не сохраняются.",
+ g1:"Заканчиваю бакалавриат",g2:"Выпускник",g3:"Школа, вуз или НКО",
+ ft_mission:"Waypass создан, чтобы сократить разрыв в доступе к международным возможностям между людьми с разным доходом и между городом и селом.",
+ ft_legal:"Waypass — независимый сервис и не связан с упомянутыми стипендиальными программами, вузами и организациями и не одобрен ими. Правила программ меняются: всегда проверяйте их на официальном сайте."
+},
+kk:{
+ nav_opps:"Мүмкіндіктер",nav_prof:"Менің профилім",chk_more:"Барлық мүмкіндікті толық профильмен салыстыру →",stale:"30 күннен астам уақыт бұрын тексерілген. Ресми сайттан нақтылаңыз.",load_err:"Мысал бағдарламаларды жүктеу мүмкін болмады. Бетті жаңартыңыз.",
+ nav_check:"Сәйкестікті тексеру",nav_how:"Қалай жұмыс істейді",nav_price:"Бағалар",nav_part:"Серіктестерге",
+ hero_h:"Өтінім бермей <em>тұрып</em>, талаптарға сай екеніңізді біліңіз.",
+ hero_p:"Waypass стипендиялар мен бағдарламалардың ресми ережелерін оқып, оларды профиліңізбен салыстырады және неге сай келетініңізді немесе келмейтініңізді дереккөз сілтемесімен түсіндіреді. Содан кейін өтінімді дедлайнға дейін дайындауға көмектеседі.",
+ hero_cta:"Сәйкестігімді тексеру",hero_cta2:"Пилотқа жазылу",sample_tag:"Нәтиже мысалы · бағдарлама ойдан алынған",
+ hero_days:"Дедлайн 15.12.2026 · толық қаржыландыру",
+ hc1:"Азаматтық: рұқсат етілген елдер тізімінде",hc2:"Бакалавр дипломы, бітіргеніңізге 6 жылдан аспаған",hc3:"IELTS 7,0 — 6,5 минимумнан жоғары",
+ hc4:"Жұмыс тәжірибесі: 24 ай қажет, 18 ай расталған",hc_ask:"Нақты жауап алу үшін тағылымдамаңызды (6 ай) растаңыз.",hc_src:"Дереккөз: конкурстың ресми беті · 20.10.2026 тексерілді",
+ chk_eye:"Байқап көріңіз",chk_h:"Сәйкестік қозғалтқышы жұмыста",chk_p:"Деректеріңізді өзгертіп, бағдарламалардың үш топ арасында қалай ауысатынын қараңыз. Әр нәтижеде барлық талап пен себеп көрсетіледі.",
+ f_cit:"Азаматтық",f_res:"Тұратын елі",f_deg:"Диплом",f_gy:"Бітірген жылы",f_gpa:"GPA (4-тен)",f_age:"Жасы",f_work:"Тәжірибе, ай",
+ f_workc:"Тәжірибе құжатпен расталған",f_gpac:"GPA транскриптпен расталған",
+ f_hint:"Бос немесе расталмаған өріс белгісіз деп саналады. Белгісіз талап ешқашан «сай келемін» нәтижесін бермейді.",
+ chk_disc:"Бұл алты бағдарлама ойдан алынған және логиканы көрсетеді. Өнімде әр бағдарлама ресми дереккөзден тексеру күнімен алынады.",
+ b_yes:"Сай келемін",b_maybe:"Нақтылау керек",b_no:"Сай келмеймін",
+ l_cit:"Азаматтық",l_res:"Тұратын елі",l_deg:"Диплом деңгейі",l_gy:"Бітіргеннен бергі жыл",l_gpa:"GPA",l_age:"Жасы",l_ielts:"IELTS",l_work:"Жұмыс тәжірибесі, ай",
+ r_allowed:"рұқсат етілген: ",r_notin:"болмауы керек: ",r_min:"кемінде ",r_max:"көп емес ",r_lvl:"кемінде қажет: ",r_outof:" (4-тен)",
+ unk:"белгісіз",ask_field:"Профильде «{f}» өрісін толтырыңыз.",ask_work:"Профильде {n} ай көрсетілген, бірақ расталмаған. Жұмыс орнынан анықтама жүктеңіз.",ask_gpa:"GPA {n} көрсетілген, бірақ расталмаған. Транскрипт жүктеңіз.",
+ closed:"Қабылдау жабылды: дедлайн өтті ",funding:"Қаржыландыру",costs:"Сіздің шығындарыңыз",left:"Дедлайнға дейін",days:"күн",closedw:"жабық",source:"Дереккөз",checked:"тексерілді",
+ empty:"Әзірге бос. Нәтиженің қалай өзгеретінін көру үшін профильді өзгертіңіз.",
+ deg1:"Колледж",deg2:"Бакалавр",deg3:"Магистр",none:"Көрсетілмеген",
+ how_eye:"Қалай жұмыс істейді",how_h:"Бір профильден дайын өтінімге дейін",
+ s1h:"Профиль жасаңыз",s1p:"CV жүктеңіз. Waypass фактілерді шығарады, ал сіз әрқайсысын пайдаланбас бұрын растайсыз.",
+ s2h:"Түсіндірілген сәйкестіктер",s2p:"Үш топ: сай келемін, нақтылау керек, сай келмеймін. Қаржыландыру, шығындарыңыз және дедлайнға дейінгі күндермен.",
+ s3h:"Жоспар бойынша жүріңіз",s3p:"Дедлайннан есептелген мерзімдері бар құжаттар тізімі және Telegram не поштаға еске салулар.",
+ s4h:"Ресми сайтта тапсырыңыз",s4p:"CV мен хаттарды өз дауысыңызбен дайындап, соңғы тексеруден өтіп, ұйымдастырушы сұраған жерде тапсырыңыз.",
+ pr_eye:"Біздің ережелер",pr_h:"Болашағыңызды сеніп тапсыруға болатын сервис",
+ p1h:"Әр жауаптың дереккөзі бар",p1p:"Әр талап ресми бетке апарады және соңғы тексеру күнін көрсетеді.",
+ p2h:"«Белгісіз» — «иә» емес",p2p:"Маңызды факт жетіспесе, біз болжамаймыз, сізден сұраймыз.",
+ p3h:"Сіздің тарихыңыз, сіздің сөзіңіз",p3p:"Біз жетістіктерді ойдан шығармаймыз. Жобалар тек сіз растаған фактілерге сүйенеді, ал ұйымдастырушының AI туралы ережесі алдын ала көрінеді.",
+ p4h:"Деректеріңіз — сіздікі",p4p:"Немен бөлісуді өзіңіз шешесіз. Бәрін кез келген уақытта жүктеп алуға немесе жоюға болады.",
+ p5h:"Жіберетін — сіз",p5p:"Сіз қарап, анық растамайынша ештеңе жіберілмейді.",
+ p6h:"Мүмкіндік туралы адал",p6p:"Ережеге сай келу — әлі жеңіс емес. Сәйкестік пен өтінімнің күші бөлек көрсетіледі.",
+ pc_eye:"Бағалар",pc_h:"Мүмкіндік іздеу тегін. Әрқашан.",pc_p:"Тек құжат дайындауға көмек үшін төлейсіз. Серіктес мектептер мен ҮЕҰ студенттеріне толық қолжетімділік тегін.",
+ pl1:"Тегін",pl1p:"0 ₸",pl1l:"<li>Профиль және CV импорты</li><li>Түсіндірмесі бар барлық сәйкестік</li><li>Өтінім жоспары мен еске салулар</li><li>CV-ді бір рет тексеру</li>",
+ pl2:"Бір құжат",pl2p:"2 990–4 990 ₸ <small>/ $6–10</small>",pl2l:"<li>Бір мақсатқа CV немесе уәждеме хат</li><li>Сұхбат-конструктор және жоба</li><li>3 түзету және соңғы тексеру</li>",
+ pl3:"«Маусым» пакеті",pl3p:"9 900–14 900 ₸ <small>/ $20–30</small>",pl3l:"<li>3 бағдарламаға барлық құжат</li><li>4 айға қолжетімділік</li><li>Сөз саны мен формат тексерісі</li>",
+ pc_fine:"Пилот бағалары. Сынақтан кейін өзгеруі мүмкін. Жасырын төлем жоқ: баға мен нәтиже төлемге дейін көрінеді.",
+ pa_eye:"Серіктестерге",pa_h:"Қолжетімділікті бірге кеңейтейік",
+ pa1h:"ЖОО мен мектептер",pa1p:"Студенттерге толық қолжетімділік, жеке деректерсіз прогресс есептері және кімге кеңесші көмегі керек екені көрінеді.",
+ pa2h:"ҮЕҰ мен қорлар",pa2p:"Ауыл және аз қамтылған отбасылардан шыққан студенттерге пакеттерді қаржыландырып, қамтуды өлшеңіз.",
+ pa3h:"Бағдарлама ұйымдастырушылары",pa3p:"Ережелеріңізді құрылымды түрде беріп, оларға сай келетін өтінімдерді көбірек алыңыз.",
+ w_eye:"Пилот",w_h:"Алғашқы топқа қосылыңыз",w_p:"Пилот Қазақстанда шетелдегі қаржыландырылатын магистратура бағдарламаларынан басталады, кейін басқа елдерге ашылады.",
+ w_name:"Аты",w_contact:"Email немесе Telegram",w_goal:"Мен",w_btn:"Жазылу",
+ w_ok:"Рақмет! Бұл демо нұсқада деректер сақталмады.",w_note:"Демо-сайт: өтінімдер әзірге сақталмайды.",
+ g1:"Бакалавриатты аяқтап жүрмін",g2:"Түлекпін",g3:"Мектеп, ЖОО немесе ҮЕҰ",
+ ft_mission:"Waypass табысы әртүрлі адамдар арасындағы және қала мен ауыл арасындағы халықаралық мүмкіндіктерге қолжетімділік алшақтығын азайту үшін құрылған.",
+ ft_legal:"Waypass — тәуелсіз сервис, аталған стипендиялық бағдарламалармен, ЖОО-лармен және ұйымдармен байланысы жоқ және олар мақұлдамаған. Бағдарлама ережелері өзгереді: әрқашан ресми сайттан тексеріңіз."
+}};
+let OPPS=[], loadError=false;
+let lang="en", tab="yes";
+try{const s=localStorage.getItem("wp_lang");if(s&&T[s])lang=s;else{const n=(navigator.language||"").slice(0,2);if(n==="ru")lang="ru";if(n==="kk")lang="kk";}}catch(e){}
+const t=k=>T[lang][k]??T.en[k]??k;
+const cn=c=>countryName(c,lang);
+const $=id=>document.getElementById(id);
+
+function fillSelects(){
+  const keep=id=>$(id).value;
+  const cit=keep("cit")||"KZ",res=keep("res")||"KZ",deg=keep("deg")||"2",goal=keep("wgoal")||"g2";
+  const opts=(list,sel)=>list.map(([v,l])=>`<option value="${v}"${v===sel?" selected":""}>${l}</option>`).join("");
+  $("cit").innerHTML=opts([...["KZ","KG","UZ","RU","IN","NG"].map(c=>[c,cn(c)]),["none",t("none")]],cit);
+  $("res").innerHTML=opts([...["KZ","DE","TR","IN"].map(c=>[c,cn(c)]),["none",t("none")]],res);
+  $("deg").innerHTML=opts([["1",t("deg1")],["2",t("deg2")],["3",t("deg3")],["none",t("none")]],deg);
+  $("wgoal").innerHTML=opts([["g1",t("g1")],["g2",t("g2")],["g3",t("g3")]],goal);
+}
+// The quick form, as a profile the engine understands.
+function profile(){
+  const n=id=>{const v=$(id).value;return v===""||v==="none"?null:Number(v)};
+  const s=id=>{const v=$(id).value;return v===""||v==="none"?null:v};
+  const doc=(v,box)=>v==null?null:{value:v,status:$(box).checked?"confirmed":"self"};
+  const ielts=n("ielts");
+  return {stage:"ms",citizenship:s("cit")?[s("cit")]:[],residence:s("res"),degree_completed:n("deg"),graduation_year:n("gy"),age:n("age"),
+    gpa:n("gpa")==null?null:{...doc(n("gpa"),"gpaConf"),scale:4},
+    tests:ielts==null?{}:{ielts:{value:ielts,status:"confirmed"}},
+    work_months:doc(n("work"),"workConf")};
+}
+const B=[["yes","p-ok"],["maybe","p-warn"],["no","p-no"]], ICON={pass:"✓",fail:"✕",unknown:"?"};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function render(){
+  if(loadError){$("tabs").innerHTML="";$("list").innerHTML=`<div class="empty">${t("load_err")}</div>`;return;}
+  const all=evaluateAll(OPPS,profile());
+  $("tabs").innerHTML=B.map(([k])=>`<button type="button" class="tab" role="tab" aria-selected="${tab===k}" data-k="${k}">${t("b_"+k)}<span class="count">${all.filter(x=>x.result.bucket===k).length}</span></button>`).join("");
+  const items=all.filter(x=>x.result.bucket===tab), cls=Object.fromEntries(B);
+  $("list").innerHTML=items.length?items.map(({opp:o,result:r})=>{
+    const asks=r.results.map(x=>ask(x,lang)).filter(Boolean);
+    return `
+   <article class="card">
+    <div class="c-top"><div><p class="c-title">${esc(o.title)}</p><div class="src">${esc(o.organizer)} · ${esc(cn(o.host_country))}</div></div><span class="pill ${cls[r.bucket]}">${t("b_"+r.bucket)}</span></div>
+    <div class="facts"><span>${t("funding")}: <b>${esc(o.funding.summary[lang])}</b></span><span>${t("costs")}: <b>${esc(o.applicant_costs[lang])}</b></span><span>${t("left")}: <b>${r.days_left<0?t("closedw"):r.days_left+" "+t("days")}</b></span></div>
+    <ul class="crit">${r.results.map(x=>`<li><span class="m ${x.status}">${ICON[x.status]}</span><span>${esc(line(x,lang))}</span></li>`).join("")}</ul>
+    ${asks.map(a=>`<div class="ask">${esc(a)}</div>`).join("")}
+    <div class="src">${t("source")}: example.org · ${t("checked")} ${formatDate(o.source.verified_at,lang)}${r.stale&&r.days_left>=0?" · "+t("stale"):""}</div>
+   </article>`}).join(""):`<div class="empty">${t("empty")}</div>`;
+}
+function applyLang(){
+  document.documentElement.lang=lang;
+  document.querySelectorAll("[data-i]").forEach(el=>{const v=t(el.dataset.i);if(el.hasAttribute("data-html"))el.innerHTML=v;else el.textContent=v;});
+  document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===lang));
+  fillSelects();render();
+}
+document.querySelector(".lang").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;lang=b.dataset.l;try{localStorage.setItem("wp_lang",lang)}catch(_){}applyLang();});
+$("tabs").addEventListener("click",e=>{const b=e.target.closest(".tab");if(b){tab=b.dataset.k;render();}});
+$("profile").addEventListener("input",render);
+$("profile").addEventListener("submit",e=>e.preventDefault());
+$("wl").addEventListener("submit",e=>{e.preventDefault();$("wok").hidden=false;});
+applyLang();
+// The quick check uses the master's-level example records.
+try{
+  const data=await (await fetch("data/opportunities.json")).json();
+  OPPS=data.opportunities.filter(o=>o.stages.includes("ms"));
+}catch(e){loadError=true;}
+render();
+</script>
+
+</body>
+</html>

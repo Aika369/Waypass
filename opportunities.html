@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Every opportunity checked against your Waypass profile, with the reason for each answer.">
+<title>Opportunities · Waypass</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Onest:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: top bar, a strip saying whose profile is being matched, filters, then three buckets of cards */
+:root{
+  --bg:#f4f6f8; --surface:#ffffff; --sunk:#eef1f4; --ink:#111c26; --muted:#56636f; --line:#d8dee5;
+  --accent:#1b5a8a; --accent-ink:#ffffff; --accent-soft:#e2ecf5;
+  --ok:#1d7849; --ok-soft:#e0f2e8; --warn:#956000; --warn-soft:#faefd8; --no:#a23838; --no-soft:#f7e3e3;
+  --f-display:"Unbounded",system-ui,sans-serif; --f-body:"Onest",system-ui,sans-serif; --f-mono:"JetBrains Mono",ui-monospace,monospace;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0e151c; --surface:#151f29; --sunk:#111a23; --ink:#e7edf3; --muted:#9ba8b5; --line:#283644;
+  --accent:#72b3e6; --accent-ink:#0b1620; --accent-soft:#1a3246;
+  --ok:#5ccd90; --ok-soft:#14301f; --warn:#e6b257; --warn-soft:#372a11; --no:#ee8888; --no-soft:#391c1c; color-scheme:dark}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5}
+[hidden]{display:none!important}
+.in{max-width:1000px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2{font-family:var(--f-display);margin:0;text-wrap:balance}
+a{color:var(--accent)}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.top{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.top .in{display:flex;align-items:center;gap:14px;min-height:58px;flex-wrap:wrap;padding-block:8px}
+.logo{font-family:var(--f-display);font-weight:700;font-size:18px;display:flex;align-items:center;gap:8px;color:inherit;text-decoration:none}
+.navl{font-size:14px;color:var(--muted);text-decoration:none}
+.navl:hover{color:var(--accent)}
+.crumb{font-size:14px;font-weight:600}
+main{padding-block:24px 56px;display:grid;gap:16px}
+h1{font-size:clamp(22px,3vw,30px)}
+.lead{color:var(--muted);margin:6px 0 0;max-width:65ch}
+.notice{background:var(--warn-soft);color:var(--ink);border-radius:8px;padding:10px 12px;font-size:14px}
+.who{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.who b{font-weight:600}
+.who .meta{color:var(--muted);font-size:14px}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:7px 12px;font-size:14px;font-weight:600;cursor:pointer;text-decoration:none;color:var(--ink)}
+.filters{display:flex;gap:10px 16px;align-items:center;flex-wrap:wrap}
+.filters select{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:6px 9px}
+.cb{display:flex;gap:8px;align-items:center;font-size:14px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{font-weight:600;font-size:14px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 14px;cursor:pointer;display:flex;gap:8px;align-items:center}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.count{font-family:var(--f-mono);font-size:12px}
+.list{display:grid;gap:12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:10px;min-width:0}
+.c-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:start}
+.type{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.c-title{font-weight:600;font-size:17px;margin:2px 0 0}
+.org{font-size:13px;color:var(--muted)}
+.pill{font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.p-ok{background:var(--ok-soft);color:var(--ok)}.p-warn{background:var(--warn-soft);color:var(--warn)}.p-no{background:var(--no-soft);color:var(--no)}
+.facts{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:13px;color:var(--muted)}
+.facts b{color:var(--ink);font-weight:500}
+.gap{font-size:13px;background:var(--accent-soft);color:var(--ink);border-radius:6px;padding:6px 10px}
+ul.crit{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:14px}
+ul.crit li{display:grid;grid-template-columns:20px 1fr;gap:6px}
+.m{font-family:var(--f-mono);font-weight:500}
+.m.pass{color:var(--ok)}.m.fail{color:var(--no)}.m.unknown{color:var(--warn)}
+.ask{background:var(--warn-soft);border-radius:6px;padding:8px 10px;font-size:13px}
+.src{font-size:12px;color:var(--muted)}
+.empty{color:var(--muted);padding:24px;text-align:center;border:1px dashed var(--line);border-radius:12px}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="in">
+    <a class="logo" href="index.html"><svg width="24" height="24" viewBox="0 0 26 26" aria-hidden="true"><rect x="1" y="1" width="24" height="24" rx="7" fill="var(--accent)"/><path d="M7 13.5l4 4 8-9" stroke="var(--accent-ink)" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Waypass</a>
+    <a class="navl" href="index.html">Home</a>
+    <span class="crumb">Opportunities</span>
+    <a class="navl" href="profile.html">My profile</a>
+  </div>
+</div>
+
+<main class="in">
+  <div>
+    <h1>Opportunities for your profile</h1>
+    <p class="lead">Each programme's published requirements are checked against your profile one by one. A requirement that cannot be checked is shown as a question, never as a yes.</p>
+  </div>
+  <div class="notice" id="notice" hidden></div>
+  <div class="who" id="who"></div>
+  <div class="filters">
+    <label class="cb"><input type="checkbox" id="mine" checked> Only my current stage</label>
+    <label class="cb" for="type">Type <select id="type"></select></label>
+  </div>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="list" id="list"><div class="empty">Loading opportunities…</div></div>
+</main>
+
+<script type="module">
+import { evaluateAll } from './js/engine.js';
+import { line, ask, countryName, formatDate, stageName } from './js/explain.js';
+import { SAMPLE } from './js/sample-profile.js';
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+// ---- the saved profile (written by profile.html), or the fictional sample ----
+let saved = null;
+try { saved = JSON.parse(localStorage.getItem('wp_profile_v1') || 'null'); } catch {}
+const usingSample = !saved || !saved.p;
+const { stage, p } = usingSample ? { stage: 'school', p: SAMPLE } : saved;
+const isSample = p.name === SAMPLE.name;
+
+// Country names typed in the profile -> ISO codes, in English, Russian or Kazakh.
+const codes = new Map();
+for (const lang of ['en', 'ru', 'kk']) {
+  let names; try { names = new Intl.DisplayNames([lang], { type: 'region' }); } catch { continue; }
+  for (let a = 65; a <= 90; a++) for (let b = 65; b <= 90; b++) {
+    const code = String.fromCharCode(a, b); let name;
+    try { name = names.of(code); } catch { continue; }
+    if (name && name !== code) codes.set(name.toLowerCase(), code);
+  }
+}
+const codeFor = name => { const n = String(name || '').trim(); return /^[A-Za-z]{2}$/.test(n) ? n.toUpperCase() : codes.get(n.toLowerCase()) || null; };
+
+// Profile page facts -> the shape the engine reads. Hidden facts stay hidden; self-reported
+// facts are passed as unconfirmed, so documentary requirements ask for a document.
+const status = v => (v === 'self' || v === 'hidden' ? v : 'confirmed');
+function toEngineProfile(stage, p) {
+  const tests = {};
+  for (const t of p.tests || []) {
+    const n = (t.name || '').toLowerCase();
+    const key = ['ielts', 'toefl', 'sat', 'duolingo', 'act'].find(k => n.includes(k));
+    const value = parseFloat(t.score);
+    if (key && !Number.isNaN(value)) tests[key] = { value, status: status(t.v), valid_until: t.valid || undefined };
+  }
+  let gpa = null;
+  for (const e of p.education || []) {
+    const m = (e.result || '').match(/([\d.]+)\s*\/\s*([\d.]+)/);
+    if (m) { gpa = { value: +m[1], scale: +m[2], status: status(e.v) }; break; }
+  }
+  return {
+    stage,
+    citizenship: (p.citizenship || []).map(codeFor).filter(Boolean),
+    residence: codeFor(p.residence),
+    birth_date: p.dob || null,
+    grade: stage === 'school' ? +p.grade || null : null,
+    // A school student has completed no degree. Later stages say it themselves; it is never inferred.
+    degree_completed: stage === 'school' ? 0 : p.degree ?? null,
+    graduation_year: stage === 'school' ? null : p.degreeYear ?? null,
+    gpa, tests,
+  };
+}
+const profile = toEngineProfile(stage, p);
+
+// Sections of the profile that are still thin; an opportunity that builds one is worth a look.
+const SECTION = { research: 'Research', publications: 'Publications & talks', honors: 'Honors', work: 'Work experience', references: 'Recommenders', activities: 'Activities', skills: 'Skills' };
+const thin = { research: !p.research?.length, publications: !p.publications?.length, honors: !p.honors?.length, work: !p.work?.length,
+  references: (p.references?.length || 0) < 2, activities: (p.activities?.length || 0) < 3, skills: !p.skills?.length };
+
+$('who').innerHTML = `<div><b>${esc(p.name || 'New profile')}</b>${isSample ? ' <span class="meta">· sample profile, fictional student</span>' : ''}
+  <div class="meta">${esc([stageName(stage) + (stage === 'school' && p.grade ? ', grade ' + p.grade : ''), profile.citizenship.map(c => countryName(c)).join(', ') || 'citizenship not set'].join(' · '))}</div></div>
+  <a class="btn" href="profile.html">${isSample ? 'Create my profile' : 'Edit profile'}</a>`;
+
+const TYPE = { scholarship: 'Scholarship', programme: 'Programme', competition: 'Competition', conference: 'Conference or forum', internship: 'Internship', fellowship: 'Fellowship', grant: 'Grant' };
+const ROUTE = { national_nomination: 'Route for your country: a national nomination first, then the main application.', direct: 'Route for your country: apply directly to the programme.' };
+const B = [['yes', 'I qualify', 'p-ok'], ['maybe', 'Need to clarify', 'p-warn'], ['no', 'Not eligible', 'p-no']];
+const ICON = { pass: '✓', fail: '✕', unknown: '?' };
+let OPPS = [], tab = 'yes';
+
+function render() {
+  const type = $('type').value;
+  const pool = OPPS.filter(o => (!$('mine').checked || o.stages.includes(stage)) && (!type || o.type === type));
+  const all = evaluateAll(pool, profile);
+  if (!all.some(x => x.result.bucket === tab)) tab = (B.find(([k]) => all.some(x => x.result.bucket === k)) || B[0])[0];
+  $('tabs').innerHTML = B.map(([k, label]) => `<button type="button" class="tab" role="tab" aria-selected="${tab === k}" data-k="${k}">${label}<span class="count">${all.filter(x => x.result.bucket === k).length}</span></button>`).join('');
+  const items = all.filter(x => x.result.bucket === tab);
+  $('list').innerHTML = items.length ? items.map(({ opp: o, result: r }) => {
+    const [, label, cls] = B.find(([k]) => k === r.bucket);
+    const asks = r.results.map(x => ask(x)).filter(Boolean);
+    const fills = (o.builds || []).filter(s => thin[s]).map(s => SECTION[s]);
+    const closed = r.days_left < 0;
+    return `<article class="card">
+      <div class="c-top"><div><div class="type">${esc(TYPE[o.type] || o.type)}</div><p class="c-title">${esc(o.title)}</p><div class="org">${esc(o.organizer)} · ${esc(countryName(o.host_country))}</div></div><span class="pill ${cls}">${label}</span></div>
+      <div class="facts"><span>Funding: <b>${esc(o.funding.summary.en)}</b></span><span>Your costs: <b>${esc(o.applicant_costs.en)}</b></span><span>Deadline: <b>${formatDate(o.deadline)}${closed ? ' (closed)' : `, ${r.days_left} days left`}</b></span></div>
+      ${fills.length && !closed ? `<div class="gap">Strengthens a thin part of your profile: ${esc(fills.join(', '))}</div>` : ''}
+      <ul class="crit">${r.results.map(x => `<li><span class="m ${x.status}">${ICON[x.status]}</span><span>${esc(line(x))}</span></li>`).join('')}</ul>
+      ${asks.map(a => `<div class="ask">${esc(a)}</div>`).join('')}
+      ${r.route && ROUTE[r.route] ? `<div class="src">${ROUTE[r.route]}</div>` : ''}
+      <div class="src">${o.fictional ? 'Example record, no real application page' : `<a href="${esc(o.source.url)}" target="_blank" rel="noopener">Official source</a> · <a href="${esc(o.apply_url)}" target="_blank" rel="noopener">Apply on the official site</a>`} · checked ${formatDate(o.source.verified_at)}${r.stale && !closed ? ' · last checked over 30 days ago, confirm on the official site' : ''}</div>
+    </article>`;
+  }).join('') : '<div class="empty">Nothing in this group for these filters.</div>';
+}
+
+$('tabs').addEventListener('click', e => { const b = e.target.closest('.tab'); if (b) { tab = b.dataset.k; render(); } });
+$('mine').addEventListener('change', render);
+$('type').addEventListener('change', render);
+
+try {
+  const data = await (await fetch('data/opportunities.json')).json();
+  OPPS = data.opportunities;
+  if (data.notice) { $('notice').textContent = data.notice; $('notice').hidden = false; }
+  const types = [...new Set(OPPS.map(o => o.type))];
+  $('type').innerHTML = '<option value="">All types</option>' + types.map(t => `<option value="${t}">${esc(TYPE[t] || t)}</option>`).join('');
+  render();
+} catch {
+  $('list').innerHTML = '<div class="empty">The opportunities could not be loaded. Reload the page.</div>';
+}
+</script>
+</body>
+</html>

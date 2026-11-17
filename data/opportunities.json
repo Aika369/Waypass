@@ -1,0 +1,1012 @@
+{
+ "notice": "Every programme on this page is a fictional example that shows how matching works. Real programmes, verified from official sources, will replace them.",
+ "schema_version": 1,
+ "opportunities": [
+  {
+   "id": "youth-science-fair",
+   "fictional": true,
+   "title": "Central Asia Youth Science Fair",
+   "organizer": "Example Science Society",
+   "host_country": "KZ",
+   "type": "competition",
+   "stages": [
+    "school"
+   ],
+   "deadline": "2027-01-20T23:59:00+05:00",
+   "status": "open",
+   "funding": {
+    "coverage": "full",
+    "summary": {
+     "en": "Free to enter; finalists' travel covered",
+     "ru": "Участие бесплатно; проезд финалистов оплачивается",
+     "kk": "Қатысу тегін; финалистердің жолы төленеді"
+    }
+   },
+   "applicant_costs": {
+    "en": "None",
+    "ru": "Нет",
+    "kk": "Жоқ"
+   },
+   "apply_url": "https://example.org/youth-science-fair/apply",
+   "source": {
+    "url": "https://example.org/youth-science-fair",
+    "verified_at": "2026-11-10",
+    "verified_by": "example"
+   },
+   "builds": [
+    "honors",
+    "publications"
+   ],
+   "requirements": [
+    {
+     "id": "r1",
+     "criterion": "stage",
+     "op": "in",
+     "value": [
+      "school"
+     ]
+    },
+    {
+     "id": "r2",
+     "criterion": "grade",
+     "op": "between",
+     "value": [
+      8,
+      12
+     ]
+    },
+    {
+     "id": "r3",
+     "criterion": "residence",
+     "op": "in",
+     "value": [
+      "KZ",
+      "KG",
+      "UZ",
+      "TJ",
+      "TM"
+     ]
+    }
+   ],
+   "start_date": "2027-04-05"
+  },
+  {
+   "id": "young-leaders-forum",
+   "fictional": true,
+   "title": "Global Young Leaders Forum",
+   "organizer": "Example Youth Foundation",
+   "host_country": "TR",
+   "type": "conference",
+   "stages": [
+    "school",
+    "ug"
+   ],
+   "deadline": "2027-03-01T23:59:00+03:00",
+   "status": "open",
+   "funding": {
+    "coverage": "full",
+    "summary": {
+     "en": "Flights, hotel and meals covered",
+     "ru": "Перелёт, отель и питание оплачиваются",
+     "kk": "Ұшу, қонақүй және тамақ төленеді"
+    }
+   },
+   "applicant_costs": {
+    "en": "Visa fee",
+    "ru": "Визовый сбор",
+    "kk": "Виза алымы"
+   },
+   "apply_url": "https://example.org/young-leaders-forum/apply",
+   "source": {
+    "url": "https://example.org/young-leaders-forum",
+    "verified_at": "2026-11-10",
+    "verified_by": "example"
+   },
+   "builds": [
+    "activities"
+   ],
+   "requirements": [
+    {
+     "id": "r1",
+     "criterion": "age",
+     "op": "between",
+     "value": [
+      16,
+      22
+     ],
+     "at": "start"
+    },
+    {
+     "id": "r2",
+     "criterion": "language_en",
+     "op": ">=",
+     "value": {
+      "ielts": 6.0,
+      "toefl": 80
+     }
+    }
+   ],
+   "start_date": "2027-06-10"
+  },
+  {
+   "id": "girls-engineering-camp",
+   "fictional": true,
+   "title": "Girls in Engineering Winter Camp",
+   "organizer": "Example Tech Academy",
+   "host_country": "KZ",
+   "type": "programme",
+   "stages": [
+    "school"
+   ],
+   "deadline": "2026-12-20T23:59:00+05:00",
+   "status": "open",
+   "funding": {
+    "coverage": "full",
+    "summary": {
+     "en": "Tuition, housing and meals covered",
+     "ru": "Обучение, проживание и питание оплачиваются",
+     "kk": "Оқу, тұру және тамақ төленеді"
+    }
+   },
+   "applicant_costs": {
+    "en": "Travel to Almaty",
+    "ru": "Дорога до Алматы",
+    "kk": "Алматыға дейінгі жол"
+   },
+   "apply_url": "https://example.org/girls-engineering-camp/apply",
+   "source": {
+    "url": "https://example.org/girls-engineering-camp",
+    "verified_at": "2026-11-10",
+    "verified_by": "example"
+   },
+   "builds": [
+    "activities",
+    "skills"
+   ],
+   "requirements": [
+    {
+     "id": "r1",
+     "criterion": "citizenship",
+     "op": "in",
+     "value": [
+      "KZ"
+     ]
+    },
+    {
+     "id": "r2",
+     "criterion": "stage",
+     "op": "in",
+     "value": [
+      "school"
+     ]
+    },
+    {
+     "id": "r3",
+     "criterion": "grade",
+     "op": "between",
+     "value": [
+      9,
+      12
+     ]
+    },
+    {
+     "id": "r4",
+     "criterion": "gender",
+     "op": "==",
+     "value": "female",
+     "is_sensitive": true
+    }
+   ],
+   "start_date": "2027-01-04"
+  },
+  {
+   "id": "precollege-engineering-scholarship",
+   "fictional": true,
+   "title": "Pre-College Engineering Scholarship (Bachelor's)",
+   "organizer": "Example University",
+   "host_country": "KR",
+   "type": "scholarship",
+   "stages": [
+    "school"
+   ],
+   "deadline": "2027-01-15T23:59:00+09:00",
+   "status": "open",
+   "funding": {
+    "coverage": "full",
+    "summary": {
+     "en": "Full tuition + dormitory + monthly stipend",
+     "ru": "Полное обучение + общежитие + ежемесячная стипендия",
+     "kk": "Толық оқу ақысы + жатақхана + ай сайынғы стипендия"
+    }
+   },
+   "applicant_costs": {
+    "en": "Document translation",
+    "ru": "Перевод документов",
+    "kk": "Құжаттар аудармасы"
+   },
+   "apply_url": "https://example.org/precollege-engineering-scholarship/apply",
+   "source": {
+    "url": "https://example.org/precollege-engineering-scholarship",
+    "verified_at": "2026-11-10",
+    "verified_by": "example"
+   },
+   "builds": [],
+   "requirements": [
+    {
+     "id": "r1",
+     "criterion": "citizenship",
+     "op": "in",
+     "value": [
+      "KZ",
+      "KG",
+      "UZ",
+      "IN",
+      "NG"
+     ]
+    },
+    {
+     "id": "r2",
+     "criterion": "stage",
+     "op": "in",
+     "value": [
+      "school"
+     ]
+    },
+    {
+     "id": "r3",
+     "criterion": "grade",
+     "op": "==",
+     "value": 12
+    },
+    {
+     "id": "r4",
+     "criterion": "gpa",
+     "op": ">=",
+     "value": 3.5,
+     "scale": 4,
+     "scales": {
+      "5": 4.5
+     }
+    },
+    {
+     "id": "r5",
+     "criterion": "test",
+     "op": ">=",
+     "value": 1400,
+     "test": "sat"
+    },
+    {
+     "id": "r6",
+     "criterion": "language_en",
+     "op": ">=",
+     "value": {
+      "ielts": 6.5,
+      "toefl": 90
+     }
+    }
+   ],
+   "start_date": "2027-09-01"
+  },
+  {
+   "id": "tien-shan-research-school",
+   "fictional": true,
+   "title": "Tien Shan Summer Research School",
+   "organizer": "Example Research Institute",
+   "host_country": "KZ",
+   "type": "programme",
+   "stages": [
+    "school"
+   ],
+   "deadline": "2027-02-15T23:59:00+05:00",
+   "status": "open",
+   "funding": {
+    "coverage": "full",
+    "summary": {
+     "en": "Tuition, housing, meals and travel covered",
+     "ru": "Обучение, проживание, питание и проезд оплачиваются",
+     "kk": "Оқу, тұру, тамақ және жол төленеді"
+    }
+   },
+   "applicant_costs": {
+    "en": "None",
+    "ru": "Нет",
+    "kk": "Жоқ"
+   },
+   "apply_url": "https://example.org/tien-shan-research-school/apply",
+   "source": {
+    "url": "https://example.org/tien-shan-research-school",
+    "verified_at": "2026-11-10",
+    "verified_by": "example"
+   },
+   "builds": [
+    "research",
+    "references"
+   ],
+   "requirements": [
+    {
+     "id": "r1",
+     "criterion": "citizenship",
+     "op": "in",
+     "value": [
+      "KZ",
+      "KG",
+      "UZ",
+      "TJ",
+      "TM"
+     ]
+    },
+    {
+     "id": "r2",
+     "criterion": "stage",
+     "op": "in",
+     "value": [
+      "school"
+     ]
+    },
+    {
+     "id": "r3",
+     "criterion": "grade",
+     "op": "between",
+     "value": [
+      9,
+      11
+     ]
+    },
+    {
+     "id": "r4",
+     "criterion": "age",
+     "op": "between",
+     "value": [
+      15,
+      17
+     ],
+     "at": "start"
+    }
+   ],
+   "start_date": "2027-07-01"
+  },
+  {
+   "id": "undergrad-research-internship",
+   "fictional": true,
+   "title": "Undergraduate Summer Research Internship",
+   "organizer": "Example Institute of Technology",
+   "host_country": "DE",
+   "type": "internship",
+   "stages": [
+    "ug"
+   ],
+   "deadline": "2027-01-31T23:59:00+01:00",
+   "status": "open",
+   "funding": {
+    "coverage": "full",
+    "summary": {
+     "en": "Monthly stipend + housing + flights",
+     "ru": "Ежемесячная стипендия + жильё + перелёт",
+     "kk": "Ай сайынғы стипендия + тұрғын үй + ұшу"
+    }
+   },
+   "applicant_costs": {
+    "en": "Visa fee",
+    "ru": "Визовый сбор",
+    "kk": "Виза алымы"
+   },
+   "apply_url": "https://example.org/undergrad-research-internship/apply",
+   "source": {
+    "url": "https://example.org/undergrad-research-internship",
+    "verified_at": "2026-11-10",
+    "verified_by": "example"
+   },
+   "builds": [
+    "research",
+    "references",
+    "work"
+   ],
+   "requirements": [
+    {
+     "id": "r1",
+     "criterion": "stage",
+     "op": "in",
+     "value": [
+      "ug"
+     ]
+    },
+    {
+     "id": "r2",
+     "criterion": "gpa",
+     "op": ">=",
+     "value": 3.3,
+     "scale": 4
+    },
+    {
+     "id": "r3",
+     "criterion": "language_en",
+     "op": ">=",
+     "value": {
+      "ielts": 6.5,
+      "toefl": 88
+     }
+    }
+   ],
+   "start_date": "2027-06-01"
+  },
+  {
+   "id": "steppe-masters",
+   "fictional": true,
+   "title": "Steppe Master's Scholarship",
+   "organizer": "Example Foundation",
+   "host_country": "DE",
+   "type": "scholarship",
+   "stages": [
+    "ms"
+   ],
+   "deadline": "2026-12-15T23:59:00+01:00",
+   "status": "open",
+   "funding": {
+    "coverage": "full",
+    "summary": {
+     "en": "Tuition + €992/month + flights",
+     "ru": "Обучение + 992 € в мес. + перелёт",
+     "kk": "Оқу + айына 992 € + ұшу"
+    }
+   },
+   "applicant_costs": {
+    "en": "IELTS, diploma translation",
+    "ru": "IELTS, перевод диплома",
+    "kk": "IELTS, диплом аудармасы"
+   },
+   "apply_url": "https://example.org/steppe-masters/apply",
+   "source": {
+    "url": "https://example.org/steppe-masters",
+    "verified_at": "2026-11-10",
+    "verified_by": "example"
+   },
+   "builds": [],
+   "requirements": [
+    {
+     "id": "r1",
+     "criterion": "citizenship",
+     "op": "in",
+     "value": [
+      "KZ",
+      "KG",
+      "UZ"
+     ]
+    },
+    {
+     "id": "r2",
+     "criterion": "degree_completed",
+     "op": ">=",
+     "value": 2
+    },
+    {
+     "id": "r3",
+     "criterion": "years_since_graduation",
+     "op": "<=",
+     "value": 6
+    },
+    {
+     "id": "r4",
+     "criterion": "language_en",
+     "op": ">=",
+     "value": {
+      "ielts": 6.5,
+      "toefl": 90
+     }
+    },
+    {
+     "id": "r5",
+     "criterion": "work_months",
+     "op": ">=",
+     "value": 24
+    }
+   ],
+   "start_date": "2027-10-01"
+  },
+  {
+   "id": "silk-road-fellows",
+   "fictional": true,
+   "title": "Silk Road Fellows (MSc)",
+   "organizer": "Example University",
+   "host_country": "GB",
+   "type": "scholarship",
+   "stages": [
+    "ms"
+   ],
+   "deadline": "2026-11-30T17:00:00+00:00",
+   "status": "open",
+   "funding": {
+    "coverage": "full",
+    "summary": {
+     "en": "Tuition + living stipend",
+     "ru": "Обучение + стипендия на проживание",
+     "kk": "Оқу + тұруға стипендия"
+    }
+   },
+   "applicant_costs": {
+    "en": "£75 application fee",
+    "ru": "Сбор за заявку 75 £",
+    "kk": "Өтінім алымы 75 £"
+   },
+   "apply_url": "https://example.org/silk-road-fellows/apply",
+   "source": {
+    "url": "https://example.org/silk-road-fellows",
+    "verified_at": "2026-11-10",
+    "verified_by": "example"
+   },
+   "builds": [],
+   "requirements": [
+    {
+     "id": "r1",
+     "criterion": "citizenship",
+     "op": "in",
+     "value": [
+      "KZ",
+      "KG",
+      "UZ",
+      "TJ",
+      "TM"
+     ]
+    },
+    {
+     "id": "r2",
+     "criterion": "residence",
+     "op": "in",
+     "value": [
+      "KZ",
+      "KG",
+      "UZ",
+      "TJ",
+      "TM"
+     ]
+    },
+    {
+     "id": "r3",
+     "criterion": "degree_completed",
+     "op": ">=",
+     "value": 2
+    },
+    {
+     "id": "r4",
+     "criterion": "gpa",
+     "op": ">=",
+     "value": 3.0,
+     "scale": 4
+    },
+    {
+     "id": "r5",
+     "criterion": "language_en",
+     "op": ">=",
+     "value": {
+      "ielts": 6.5
+     }
+    }
+   ],
+   "start_date": "2027-09-20"
+  },
+  {
+   "id": "aurora-young-leaders",
+   "fictional": true,
+   "title": "Aurora Young Leaders Master's",
+   "organizer": "Example Agency",
+   "host_country": "KR",
+   "type": "scholarship",
+   "stages": [
+    "ms"
+   ],
+   "deadline": "2027-02-28T18:00:00+09:00",
+   "status": "open",
+   "funding": {
+    "coverage": "full",
+    "summary": {
+     "en": "Full funding + 1 year of language study",
+     "ru": "Полное покрытие + 1 год языка",
+     "kk": "Толық қаржыландыру + 1 жыл тіл"
+    }
+   },
+   "applicant_costs": {
+    "en": "Notarised copies",
+    "ru": "Нотариальные копии",
+    "kk": "Нотариалдық көшірмелер"
+   },
+   "apply_url": "https://example.org/aurora-young-leaders/apply",
+   "source": {
+    "url": "https://example.org/aurora-young-leaders",
+    "verified_at": "2026-11-10",
+    "verified_by": "example"
+   },
+   "builds": [],
+   "requirements": [
+    {
+     "id": "r1",
+     "criterion": "citizenship",
+     "op": "in",
+     "value": [
+      "KZ",
+      "KG",
+      "IN",
+      "NG"
+     ]
+    },
+    {
+     "id": "r2",
+     "criterion": "age",
+     "op": "<=",
+     "value": 25,
+     "at": "deadline"
+    },
+    {
+     "id": "r3",
+     "criterion": "degree_completed",
+     "op": ">=",
+     "value": 2
+    },
+    {
+     "id": "r4",
+     "criterion": "gpa",
+     "op": ">=",
+     "value": 3.2,
+     "scale": 4
+    }
+   ],
+   "start_date": "2027-09-01"
+  },
+  {
+   "id": "delta-research-masters",
+   "fictional": true,
+   "title": "Delta Research Master's Grant",
+   "organizer": "Example Institute",
+   "host_country": "NL",
+   "type": "scholarship",
+   "stages": [
+    "ms"
+   ],
+   "deadline": "2027-01-15T23:59:00+01:00",
+   "status": "open",
+   "funding": {
+    "coverage": "partial",
+    "summary": {
+     "en": "Partial: 50% of tuition",
+     "ru": "Частично: 50% обучения",
+     "kk": "Ішінара: оқудың 50%"
+    }
+   },
+   "applicant_costs": {
+    "en": "€100 fee, IELTS",
+    "ru": "Сбор 100 €, IELTS",
+    "kk": "Алым 100 €, IELTS"
+   },
+   "apply_url": "https://example.org/delta-research-masters/apply",
+   "source": {
+    "url": "https://example.org/delta-research-masters",
+    "verified_at": "2026-10-05",
+    "verified_by": "example"
+   },
+   "builds": [],
+   "requirements": [
+    {
+     "id": "r1",
+     "criterion": "citizenship",
+     "op": "in",
+     "value": [
+      "KZ",
+      "RU",
+      "KG",
+      "IN"
+     ]
+    },
+    {
+     "id": "r2",
+     "criterion": "degree_completed",
+     "op": ">=",
+     "value": 2
+    },
+    {
+     "id": "r3",
+     "criterion": "language_en",
+     "op": ">=",
+     "value": {
+      "ielts": 7.5
+     }
+    }
+   ],
+   "start_date": "2027-09-01"
+  },
+  {
+   "id": "anatolia-graduate",
+   "fictional": true,
+   "title": "Anatolia Graduate Scholarship",
+   "organizer": "Example Council",
+   "host_country": "TR",
+   "type": "scholarship",
+   "stages": [
+    "ms"
+   ],
+   "deadline": "2027-02-20T23:59:00+03:00",
+   "status": "open",
+   "funding": {
+    "coverage": "full",
+    "summary": {
+     "en": "Tuition + monthly stipend + dormitory",
+     "ru": "Обучение + ежемесячная стипендия + общежитие",
+     "kk": "Оқу + ай сайынғы стипендия + жатақхана"
+    }
+   },
+   "applicant_costs": {
+    "en": "No fees",
+    "ru": "Без сборов",
+    "kk": "Алым жоқ"
+   },
+   "apply_url": "https://example.org/anatolia-graduate/apply",
+   "source": {
+    "url": "https://example.org/anatolia-graduate",
+    "verified_at": "2026-11-10",
+    "verified_by": "example"
+   },
+   "builds": [],
+   "requirements": [
+    {
+     "id": "r1",
+     "criterion": "citizenship",
+     "op": "in",
+     "value": [
+      "KZ",
+      "KG",
+      "UZ",
+      "RU",
+      "NG"
+     ]
+    },
+    {
+     "id": "r2",
+     "criterion": "residence",
+     "op": "not_in",
+     "value": [
+      "TR"
+     ]
+    },
+    {
+     "id": "r3",
+     "criterion": "degree_completed",
+     "op": ">=",
+     "value": 2
+    },
+    {
+     "id": "r4",
+     "criterion": "age",
+     "op": "<=",
+     "value": 30,
+     "at": "deadline"
+    },
+    {
+     "id": "r5",
+     "criterion": "gpa",
+     "op": ">=",
+     "value": 2.8,
+     "scale": 4
+    }
+   ],
+   "start_date": "2027-09-15"
+  },
+  {
+   "id": "baltic-talent",
+   "fictional": true,
+   "title": "Baltic Talent Master's",
+   "organizer": "Example Ministry",
+   "host_country": "LV",
+   "type": "scholarship",
+   "stages": [
+    "ms"
+   ],
+   "deadline": "2026-09-01T23:59:00+03:00",
+   "status": "closed",
+   "funding": {
+    "coverage": "full",
+    "summary": {
+     "en": "Tuition",
+     "ru": "Обучение",
+     "kk": "Оқу"
+    }
+   },
+   "applicant_costs": {
+    "en": "None",
+    "ru": "Нет",
+    "kk": "Жоқ"
+   },
+   "apply_url": "https://example.org/baltic-talent/apply",
+   "source": {
+    "url": "https://example.org/baltic-talent",
+    "verified_at": "2026-08-20",
+    "verified_by": "example"
+   },
+   "builds": [],
+   "requirements": [
+    {
+     "id": "r1",
+     "criterion": "degree_completed",
+     "op": ">=",
+     "value": 2
+    }
+   ]
+  },
+  {
+   "id": "doctoral-fellowship",
+   "fictional": true,
+   "title": "Danube Doctoral Fellowship",
+   "organizer": "Example Academic Exchange",
+   "host_country": "HU",
+   "type": "fellowship",
+   "stages": [
+    "phd"
+   ],
+   "deadline": "2027-01-15T23:59:00+01:00",
+   "status": "open",
+   "funding": {
+    "coverage": "full",
+    "summary": {
+     "en": "Tuition + monthly stipend + housing allowance",
+     "ru": "Обучение + ежемесячная стипендия + пособие на жильё",
+     "kk": "Оқу + ай сайынғы стипендия + тұрғын үй жәрдемақысы"
+    }
+   },
+   "applicant_costs": {
+    "en": "Document legalisation",
+    "ru": "Легализация документов",
+    "kk": "Құжаттарды заңдастыру"
+   },
+   "apply_url": "https://example.org/doctoral-fellowship/apply",
+   "source": {
+    "url": "https://example.org/doctoral-fellowship",
+    "verified_at": "2026-11-10",
+    "verified_by": "example"
+   },
+   "builds": [
+    "research",
+    "publications"
+   ],
+   "requirements": [
+    {
+     "id": "r1",
+     "criterion": "degree_completed",
+     "op": ">=",
+     "value": 3
+    },
+    {
+     "id": "r2",
+     "criterion": "language_en",
+     "op": ">=",
+     "value": {
+      "ielts": 6.5,
+      "toefl": 90
+     }
+    }
+   ],
+   "start_date": "2027-09-01",
+   "country_rules": {
+    "covered": [
+     "KZ",
+     "UZ",
+     "GE"
+    ],
+    "routes": {
+     "KZ": "national_nomination",
+     "UZ": "national_nomination",
+     "GE": "direct"
+    },
+    "note": "Fields of study and the application route depend on the agreement with each sending country."
+   }
+  },
+  {
+   "id": "postdoc-mobility-grant",
+   "fictional": true,
+   "title": "Postdoctoral Mobility Grant",
+   "organizer": "Example Science Fund",
+   "host_country": "CH",
+   "type": "grant",
+   "stages": [
+    "postdoc"
+   ],
+   "deadline": "2027-03-15T17:00:00+01:00",
+   "status": "open",
+   "funding": {
+    "coverage": "full",
+    "summary": {
+     "en": "Salary for 24 months + research budget",
+     "ru": "Зарплата на 24 месяца + бюджет на исследования",
+     "kk": "24 айға жалақы + зерттеу бюджеті"
+    }
+   },
+   "applicant_costs": {
+    "en": "None",
+    "ru": "Нет",
+    "kk": "Жоқ"
+   },
+   "apply_url": "https://example.org/postdoc-mobility-grant/apply",
+   "source": {
+    "url": "https://example.org/postdoc-mobility-grant",
+    "verified_at": "2026-11-10",
+    "verified_by": "example"
+   },
+   "builds": [
+    "research",
+    "publications"
+   ],
+   "requirements": [
+    {
+     "id": "r1",
+     "criterion": "degree_completed",
+     "op": ">=",
+     "value": 4
+    },
+    {
+     "id": "r2",
+     "criterion": "years_since_graduation",
+     "op": "<=",
+     "value": 5
+    }
+   ],
+   "start_date": "2027-10-01"
+  },
+  {
+   "id": "professional-fellowship",
+   "fictional": true,
+   "title": "Mid-Career Professional Fellowship",
+   "organizer": "Example Policy Institute",
+   "host_country": "US",
+   "type": "fellowship",
+   "stages": [
+    "pro"
+   ],
+   "deadline": "2027-02-01T23:59:00-05:00",
+   "status": "open",
+   "funding": {
+    "coverage": "full",
+    "summary": {
+     "en": "Stipend + flights + housing for 6 weeks",
+     "ru": "Стипендия + перелёт + жильё на 6 недель",
+     "kk": "Стипендия + ұшу + 6 аптаға тұрғын үй"
+    }
+   },
+   "applicant_costs": {
+    "en": "Visa fee",
+    "ru": "Визовый сбор",
+    "kk": "Виза алымы"
+   },
+   "apply_url": "https://example.org/professional-fellowship/apply",
+   "source": {
+    "url": "https://example.org/professional-fellowship",
+    "verified_at": "2026-11-10",
+    "verified_by": "example"
+   },
+   "builds": [
+    "work",
+    "references"
+   ],
+   "requirements": [
+    {
+     "id": "r1",
+     "criterion": "stage",
+     "op": "in",
+     "value": [
+      "pro"
+     ]
+    },
+    {
+     "id": "r2",
+     "criterion": "work_months",
+     "op": ">=",
+     "value": 36
+    },
+    {
+     "id": "r3",
+     "criterion": "language_en",
+     "op": ">=",
+     "value": {
+      "ielts": 7.0,
+      "toefl": 95
+     }
+    }
+   ],
+   "start_date": "2027-06-15"
+  }
+ ]
+}

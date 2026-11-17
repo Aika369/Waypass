@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="One lifetime profile: enter your facts once, check them against each platform's limits, and build application documents from them.">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
+<title>My profile · Waypass</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Onest:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: lifetime stage ribbon on top; profile sections in the main column; a sticky rail with strength, checks, exports and privacy */
+:root{
+  --bg:#f4f6f8; --surface:#ffffff; --sunk:#eef1f4; --ink:#111c26; --muted:#56636f; --line:#d8dee5;
+  --accent:#1b5a8a; --accent-ink:#ffffff; --accent-soft:#e2ecf5;
+  --ok:#1d7849; --ok-soft:#e0f2e8; --warn:#956000; --warn-soft:#faefd8; --no:#a23838; --no-soft:#f7e3e3;
+  --f-display:"Unbounded",system-ui,sans-serif; --f-body:"Onest",system-ui,sans-serif; --f-mono:"JetBrains Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0e151c; --surface:#151f29; --sunk:#111a23; --ink:#e7edf3; --muted:#9ba8b5; --line:#283644;
+  --accent:#72b3e6; --accent-ink:#0b1620; --accent-soft:#1a3246;
+  --ok:#5ccd90; --ok-soft:#14301f; --warn:#e6b257; --warn-soft:#372a11; --no:#ee8888; --no-soft:#391c1c; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e151c; --surface:#151f29; --sunk:#111a23; --ink:#e7edf3; --muted:#9ba8b5; --line:#283644;
+  --accent:#72b3e6; --accent-ink:#0b1620; --accent-soft:#1a3246;
+  --ok:#5ccd90; --ok-soft:#14301f; --warn:#e6b257; --warn-soft:#372a11; --no:#ee8888; --no-soft:#391c1c; color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+.in{max-width:1200px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-display);margin:0;text-wrap:balance}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* top bar */
+.top{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+.top .in{display:flex;align-items:center;gap:14px;min-height:58px;flex-wrap:wrap;padding-block:8px}
+.logo{font-family:var(--f-display);font-weight:700;font-size:18px;display:flex;align-items:center;gap:8px}
+.crumb{font-size:14px;font-weight:600}
+.navl{font-size:14px;color:var(--muted);text-decoration:none}
+.navl:hover{color:var(--accent)}
+.sample{font-size:12px;background:var(--warn-soft);color:var(--warn);padding:3px 10px;border-radius:999px;font-weight:600}
+.top .sp{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:7px 12px;font-size:14px;font-weight:600;cursor:pointer}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.small{padding:4px 10px;font-size:13px}
+.btn.danger{color:var(--no)}
+
+/* identity + stage ribbon */
+.head{padding-block:24px 8px;display:grid;gap:18px}
+.who{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.avatar{width:56px;height:56px;border-radius:14px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-family:var(--f-display);font-weight:700;font-size:20px;flex:none}
+.who h1{font-size:clamp(22px,3vw,30px)}
+.who p{margin:2px 0 0;color:var(--muted)}
+.ribbon{display:grid;grid-template-columns:repeat(6,1fr);gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}
+@media (max-width:760px){.ribbon{grid-template-columns:repeat(3,1fr)}}
+.stage{border:0;border-right:1px solid var(--line);background:transparent;padding:10px 8px;cursor:pointer;text-align:left;display:grid;gap:2px}
+.stage:last-child{border-right:0}
+@media (max-width:760px){.stage:nth-child(3){border-right:0}.stage:nth-child(-n+3){border-bottom:1px solid var(--line)}}
+.stage .n{font-family:var(--f-mono);font-size:11px;color:var(--muted)}
+.stage .t{font-weight:600;font-size:14px}
+.stage[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.stage[aria-pressed="true"] .n{color:var(--bg);opacity:.7}
+.ribbon-note{font-size:13px;color:var(--muted);margin:0}
+
+/* grid */
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;padding-block:16px 56px;align-items:start}
+@media (max-width:980px){.grid{grid-template-columns:1fr}}
+.main{display:grid;gap:14px;min-width:0}
+.rail{display:grid;gap:14px;position:sticky;top:76px;min-width:0}
+@media (max-width:980px){.rail{position:static}}
+
+/* sections */
+details.sec{background:var(--surface);border:1px solid var(--line);border-radius:12px}
+details.sec>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:14px 16px;flex-wrap:wrap}
+details.sec>summary::-webkit-details-marker{display:none}
+details.sec>summary h2{font-size:15px;font-weight:500}
+.req{font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:999px}
+.req.r{background:var(--accent-soft);color:var(--accent)}
+.req.o{background:var(--sunk);color:var(--muted)}
+.req.na{background:transparent;color:var(--muted);border:1px dashed var(--line)}
+.state{margin-left:auto;font-size:13px;font-family:var(--f-mono)}
+.state.ok{color:var(--ok)}.state.miss{color:var(--warn)}
+details.sec.na{opacity:.7}
+.body{padding:0 16px 16px;display:grid;gap:12px}
+.hint{font-size:13px;color:var(--muted);margin:0}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:560px){.fields{grid-template-columns:1fr}}
+.f{display:grid;gap:4px;min-width:0}
+.f.wide{grid-column:1/-1}
+label,.lab{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+input,select,textarea{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:7px 9px;width:100%;box-sizing:border-box;font-size:15px}
+textarea{resize:vertical;min-height:64px;line-height:1.45}
+.ro{padding:7px 0;font-size:15px}
+.consent{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--warn-soft);border-radius:8px;padding:10px 12px;font-size:14px}
+.consent.ok{background:var(--ok-soft)}
+
+/* items */
+.items{display:grid;gap:10px}
+.item{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--bg);display:grid;gap:6px;min-width:0}
+.item-top{display:flex;gap:10px;justify-content:space-between;align-items:start;flex-wrap:wrap}
+.item b{font-weight:600}
+.meta{font-size:13px;color:var(--muted)}
+.v{font-size:12px;font-weight:600;border-radius:999px;padding:2px 9px;border:1px solid transparent;cursor:pointer;white-space:nowrap}
+.v.self{background:var(--sunk);color:var(--muted);border-color:var(--line)}
+.v.doc{background:var(--accent-soft);color:var(--accent)}
+.v.confirmed{background:var(--ok-soft);color:var(--ok)}
+.v.hidden{background:transparent;color:var(--muted);border:1px dashed var(--line);text-decoration:line-through}
+.empty{border:1px dashed var(--line);border-radius:10px;padding:14px;color:var(--muted);font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{background:var(--sunk);border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:13px}
+
+/* activity editor */
+.act{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--bg);display:grid;gap:10px}
+.act-h{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.act-h .num{font-family:var(--f-mono);font-size:13px;color:var(--muted)}
+.act-h select{width:auto}
+.act-h .x{margin-left:auto}
+.row3{display:grid;grid-template-columns:2fr 3fr;gap:10px}
+.row4{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (max-width:560px){.row3,.row4{grid-template-columns:1fr}}
+.meters{display:flex;gap:14px;flex-wrap:wrap;font-family:var(--f-mono);font-size:12px}
+.meters span.ok{color:var(--ok)}.meters span.over{color:var(--no)}
+.cnt{font-family:var(--f-mono);font-size:11px;color:var(--muted);text-transform:none;letter-spacing:0}
+.cnt.over{color:var(--no)}
+
+/* rail cards */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:10px;min-width:0}
+.card h3{font-size:14px;font-weight:500}
+.meter{height:8px;border-radius:999px;background:var(--sunk);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--accent);border-radius:999px;transition:width .3s}
+@media (prefers-reduced-motion:reduce){.meter i{transition:none}}
+.big{font-family:var(--f-display);font-size:30px;font-weight:700;line-height:1}
+.big small{font-family:var(--f-body);font-size:14px;font-weight:400;color:var(--muted)}
+ul.plain{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:14px}
+ul.plain li{display:grid;grid-template-columns:18px 1fr;gap:6px}
+.ic{font-family:var(--f-mono)}
+.ic.ok{color:var(--ok)}.ic.warn{color:var(--warn)}.ic.info{color:var(--accent)}
+.opp{font-size:13px;color:var(--muted)}
+.exp{display:flex;flex-wrap:wrap;gap:6px}
+pre.out{white-space:pre-wrap;word-break:break-word;background:var(--sunk);border:1px solid var(--line);border-radius:8px;padding:12px;font-family:var(--f-mono);font-size:12px;line-height:1.5;max-height:360px;overflow:auto;margin:0}
+.out-h{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.never{font-size:13px;margin:0;padding-left:18px;display:grid;gap:3px}
+a{color:var(--accent)}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="in">
+    <a class="logo" href="index.html" style="color:inherit;text-decoration:none"><svg width="24" height="24" viewBox="0 0 26 26" aria-hidden="true"><rect x="1" y="1" width="24" height="24" rx="7" fill="var(--accent)"/><path d="M7 13.5l4 4 8-9" stroke="var(--accent-ink)" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Waypass</a>
+    <a class="navl" href="index.html">Home</a><a class="navl" href="opportunities.html">Opportunities</a><span class="crumb">My profile</span>
+    <span class="sample" id="samplebadge">Sample profile · fictional student</span>
+    <div class="sp"><button class="btn primary" id="startown" type="button">Start my own profile</button><button class="btn" id="reset" type="button">Load sample</button></div>
+  </div>
+</div>
+
+<div class="in head">
+  <div class="who">
+    <div class="avatar" id="initials">DS</div>
+    <div><h1 id="hname">Dana Seitkali</h1><p id="hsub"></p></div>
+  </div>
+  <div>
+    <div class="ribbon" role="group" aria-label="Life stage" id="ribbon"></div>
+  </div>
+  <p class="ribbon-note">One profile for life. Pick a stage to see which sections it needs and what Waypass can build from it. Your facts stay the same; only the requirements and outputs change.</p>
+</div>
+
+<div class="in grid">
+  <main class="main" id="main"></main>
+  <aside class="rail">
+    <section class="card" aria-labelledby="h-str">
+      <h3 id="h-str">Profile strength for this stage</h3>
+      <div class="big" id="pct">0%</div>
+      <div class="meter"><i id="bar" style="width:0"></i></div>
+      <ul class="plain" id="missing"></ul>
+    </section>
+    <section class="card" aria-labelledby="h-chk">
+      <h3 id="h-chk">Checks</h3>
+      <ul class="plain" id="checks"></ul>
+    </section>
+    <section class="card" aria-labelledby="h-gro">
+      <h3 id="h-gro">Ways to strengthen it</h3>
+      <ul class="plain" id="grow"></ul>
+      <a href="opportunities.html">See matching opportunities</a>
+    </section>
+    <section class="card" aria-labelledby="h-exp">
+      <h3 id="h-exp">Build from this profile</h3>
+      <div class="exp" id="exports"></div>
+      <div id="outwrap" hidden>
+        <div class="out-h"><span class="lab" id="outtitle"></span><button class="btn small" id="copy" type="button">Copy</button></div>
+        <pre class="out" id="out"></pre>
+        <p class="hint" id="outnote"></p>
+      </div>
+    </section>
+    <section class="card" aria-labelledby="h-prv">
+      <h3 id="h-prv">Your data</h3>
+      <p class="hint">This version keeps your profile only in this browser. Nothing is sent to a server, and clearing browser data removes it.</p>
+      <p class="hint">Waypass never stores:</p>
+      <ul class="never">
+        <li>Passport or ID numbers</li>
+        <li>Family income, assets or tax documents (CSS Profile). Your counselor collects these separately.</li>
+        <li>Passwords for Common App, College Board or other portals</li>
+      </ul>
+      <div class="exp">
+        <button class="btn small" id="json" type="button">Export my data</button>
+        <button class="btn small danger" id="del" type="button">Delete profile</button>
+      </div>
+      <div class="consent" id="delconfirm" hidden>Delete every fact in this profile? <button class="btn small danger" id="delyes" type="button">Yes, delete</button><button class="btn small" id="delno" type="button">Cancel</button></div>
+    </section>
+  </aside>
+</div>
+
+<script type="module">
+import { SAMPLE } from './js/sample-profile.js';
+const TODAY=new Date();
+const STAGES=[
+ {id:'school',t:'School',n:'Grades 8–12'},
+ {id:'ug',t:'Undergraduate',n:"Bachelor's"},
+ {id:'ms',t:"Master's",n:'Graduate'},
+ {id:'phd',t:'PhD',n:'Doctoral'},
+ {id:'postdoc',t:'Postdoc',n:'Early career'},
+ {id:'pro',t:'Professional',n:'Career'}];
+const SECTIONS=[
+ ['basics','Basics'],['goals','Goals'],['education','Education'],['tests','Tests & languages'],
+ ['activities','Activities & leadership'],['honors','Honors & awards'],['research','Research & projects'],
+ ['publications','Publications & talks'],['work','Work experience'],['skills','Skills'],['references','Recommenders']];
+const R='req',O='opt',N='na';
+const REL={
+ school: {basics:R,goals:R,education:R,tests:O,activities:R,honors:R,research:O,publications:N,work:O,skills:O,references:O},
+ ug:     {basics:R,goals:R,education:R,tests:O,activities:R,honors:O,research:O,publications:O,work:R,skills:R,references:O},
+ ms:     {basics:R,goals:R,education:R,tests:R,activities:O,honors:O,research:R,publications:O,work:R,skills:R,references:R},
+ phd:    {basics:R,goals:R,education:R,tests:O,activities:O,honors:O,research:R,publications:R,work:O,skills:R,references:R},
+ postdoc:{basics:R,goals:R,education:R,tests:N,activities:N,honors:O,research:R,publications:R,work:O,skills:R,references:R},
+ pro:    {basics:R,goals:R,education:R,tests:O,activities:O,honors:O,research:O,publications:O,work:R,skills:R,references:O}};
+const EXPORTS={
+ school:[['commonapp','Common App activities'],['coalition','Coalition activities'],['honors','Honors (top 5)'],['actres','Activity résumé']],
+ ug:[['resume','Résumé'],['linkedin','LinkedIn draft']],
+ ms:[['cv','Academic CV'],['resume','Résumé'],['linkedin','LinkedIn draft']],
+ phd:[['cv','Academic CV']],
+ postdoc:[['cv','Academic CV']],
+ pro:[['resume','Résumé'],['linkedin','LinkedIn draft']]};
+const GROW={
+ research:'Summer research programmes, science fairs, university lab placements',
+ publications:'Youth science conferences, poster sessions, student journals',
+ honors:'Olympiads and competitions open to your country and age',
+ work:'Internships and part-time roles in your field',
+ references:'Mentors from research programmes or internships who can write letters',
+ tests:'Upcoming test dates and fee-waiver programmes',
+ activities:'Clubs, volunteering and leadership programmes',
+ skills:'Free courses that end with a verifiable certificate'};
+const VSTATES=['self','doc','confirmed','hidden'];
+const VLABEL={self:'Self-reported',doc:'Document attached',confirmed:'Counselor confirmed',hidden:'Hidden from exports'};
+const ACT_TYPES=['Academic','Research','Community service','Science / Math','Computer / Technology','Leadership / Student government','Arts / Music','Athletics','Family responsibilities','Work (paid)','Other'];
+
+const EMPTY={name:'',preferred:'',dob:'',citizenship:[],residence:'',city:'',email:'',grade:12,gradYear:2027,consent:false,v:'self',
+ goal:{level:'',start:'',countries:[],fields:'',aid:''},education:[],tests:[],languages:[],activities:[],honors:[],research:[],publications:[],work:[],skills:[],references:[]};
+
+const clone=o=>JSON.parse(JSON.stringify(o));
+let S={stage:'school',p:clone(SAMPLE),out:null};
+try{const s=JSON.parse(localStorage.getItem('wp_profile_v1')||'null');if(s&&s.p&&s.stage)S={stage:s.stage,p:s.p,out:null};}catch(e){}
+let saveT;
+function save(){clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem('wp_profile_v1',JSON.stringify({stage:S.stage,p:S.p}))}catch(e){}},400);}
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const $=id=>document.getElementById(id);
+
+function age(){
+  if(!S.p.dob) return null;
+  const d=new Date(S.p.dob+'T00:00:00'); if(isNaN(d)) return null;
+  let a=TODAY.getFullYear()-d.getFullYear();
+  const m=TODAY.getMonth()-d.getMonth();
+  if(m<0||(m===0&&TODAY.getDate()<d.getDate()))a--;
+  return a;
+}
+function turns18(){const d=new Date(S.p.dob+'T00:00:00');d.setFullYear(d.getFullYear()+18);return d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});}
+const shown=list=>list.filter(x=>x.v!=='hidden');
+
+const DONE={
+ basics:p=>!!(p.name&&p.dob&&p.citizenship.length&&p.residence),
+ goals:p=>!!(p.goal.level&&p.goal.countries.length&&p.goal.fields),
+ education:p=>p.education.length>0,
+ tests:p=>p.tests.length>0,
+ activities:p=>p.activities.length>=3,
+ honors:p=>p.honors.length>0,
+ research:p=>p.research.length>0,
+ publications:p=>p.publications.length>0,
+ work:p=>p.work.length>0,
+ skills:p=>p.skills.length>0,
+ references:p=>p.references.length>=2};
+const MISSING_TXT={basics:'Name, date of birth, citizenship and country of residence',goals:'Level, countries and field you are aiming for',education:'At least one school or degree',tests:'At least one test or language certificate',activities:'At least 3 activities',honors:'At least one honor or award',research:'At least one research project',publications:'At least one publication, poster or talk',work:'At least one job or internship',skills:'Your main skills',references:'At least 2 recommenders'};
+
+/* ---------- rendering ---------- */
+function renderRibbon(){
+  $('ribbon').innerHTML=STAGES.map(s=>`<button type="button" class="stage" data-s="${s.id}" aria-pressed="${S.stage===s.id}"><span class="n">${esc(s.n)}</span><span class="t">${esc(s.t)}</span></button>`).join('');
+}
+function renderHead(){
+  const p=S.p, a=age();
+  $('hname').textContent=p.name||'New profile';
+  $('samplebadge').hidden=p.name!==SAMPLE.name;
+  $('initials').textContent=(p.name||'?').split(/\s+/).map(w=>w[0]||'').join('').slice(0,2).toUpperCase();
+  const bits=[];
+  if(S.stage==='school'&&p.grade) bits.push('Grade '+p.grade);
+  if(p.city||p.residence) bits.push([p.city,p.residence].filter(Boolean).join(', '));
+  if(a!=null) bits.push('Age '+a);
+  if(p.goal.level) bits.push('Aiming for: '+p.goal.level+(p.goal.start?' · '+p.goal.start:''));
+  $('hsub').textContent=bits.join(' · ');
+}
+function vchip(path,v){return `<button type="button" class="v ${v}" data-v="${path}" title="Click to change">${VLABEL[v]}</button>`;}
+function secShell(id,title,inner){
+  const rel=REL[S.stage][id], done=DONE[id](S.p);
+  const reqLab=rel===R?'<span class="req r">Required</span>':rel===O?'<span class="req o">Optional</span>':'<span class="req na">Not used at this stage</span>';
+  const st=rel===N?'':done?'<span class="state ok">✓ complete</span>':rel===R?'<span class="state miss">needs attention</span>':'';
+  return `<details class="sec ${rel===N?'na':''}" id="sec-${id}" ${rel===N?'':'open'}><summary><h2>${title}</h2>${reqLab}${st}</summary><div class="body">${inner}</div></details>`;
+}
+function itemList(key,fmt,emptyTxt){
+  const L=S.p[key];
+  if(!L.length) return `<div class="empty">${emptyTxt}</div>`;
+  return `<div class="items">${L.map((x,i)=>`<div class="item"><div class="item-top"><div>${fmt(x)}</div>${vchip(key+'.'+i,x.v)}</div></div>`).join('')}</div>`;
+}
+function basicsHTML(){
+  const p=S.p,a=age();
+  const minor=a!=null&&a<18;
+  return `<div class="fields">
+   <div class="f"><label for="b-name">Full name (as in passport)</label><input id="b-name" data-b="name" value="${esc(p.name)}"></div>
+   <div class="f"><label for="b-pref">Preferred name</label><input id="b-pref" data-b="preferred" value="${esc(p.preferred)}"></div>
+   <div class="f"><label for="b-dob">Date of birth</label><input id="b-dob" type="date" data-b="dob" value="${esc(p.dob)}"></div>
+   <div class="f"><label for="b-cit">Citizenship(s)</label><input id="b-cit" data-b="citizenship" value="${esc(p.citizenship.join(', '))}" placeholder="Comma-separated"></div>
+   <div class="f"><label for="b-res">Country of residence</label><input id="b-res" data-b="residence" value="${esc(p.residence)}"></div>
+   <div class="f"><label for="b-city">City or town</label><input id="b-city" data-b="city" value="${esc(p.city)}"></div>
+   <div class="f wide"><label for="b-email">Email for applications</label><input id="b-email" type="email" data-b="email" value="${esc(p.email)}"></div>
+   ${S.stage==='school'?`
+   <div class="f"><label for="b-grade">Current grade (2026–27)</label><select id="b-grade" data-b="grade">${[8,9,10,11,12].map(g=>`<option${+p.grade===g?' selected':''}>${g}</option>`).join('')}</select></div>
+   <div class="f"><label for="b-grad">Expected school graduation</label><input id="b-grad" type="number" data-b="gradYear" value="${esc(p.gradYear)}" min="2026" max="2032"></div>`:`
+   <div class="f"><label for="b-degree">Highest completed degree</label><select id="b-degree" data-b="degree"><option value="">Not set</option>${['Secondary school',"Bachelor's","Master's",'Doctorate'].map((d,i)=>`<option value="${i+1}"${+p.degree===i+1?' selected':''}>${d}</option>`).join('')}</select></div>
+   <div class="f"><label for="b-degyear">Year you completed it</label><input id="b-degyear" type="number" data-b="degreeYear" value="${esc(p.degreeYear??'')}" min="1970" max="2032"></div>`}
+  </div>
+  <p class="hint">Citizenship, residence and where you study are separate facts. Programmes check them separately. No passport number is stored here.</p>
+  ${minor?`<div class="consent ${p.consent?'ok':''}" id="consentbox">${p.consent?'✓ Parent or guardian consent recorded.':`Under 18 (turns 18 on ${turns18()}). A parent or guardian must confirm consent before documents are uploaded.`}<button type="button" class="btn small" id="consentbtn">${p.consent?'Withdraw consent':'Record consent'}</button></div>`:''}`;
+}
+function goalsHTML(){
+  const g=S.p.goal;
+  return `<div class="fields">
+   <div class="f"><span class="lab">Next level</span><div class="ro">${esc(g.level)||'—'}</div></div>
+   <div class="f"><span class="lab">Start</span><div class="ro">${esc(g.start)||'—'}</div></div>
+   <div class="f"><span class="lab">Countries</span><div class="chips">${g.countries.map(c=>`<span class="chip">${esc(c)}</span>`).join('')||'—'}</div></div>
+   <div class="f"><span class="lab">Fields</span><div class="ro">${esc(g.fields)||'—'}</div></div>
+   <div class="f wide"><span class="lab">Funding</span><div class="ro">${esc(g.aid)||'—'}</div><p class="hint">Only whether aid is needed is kept here. Family financial details go to your counselor separately.</p></div>
+  </div>`;
+}
+function actHTML(){
+  const L=S.p.activities, isSchool=S.stage==='school';
+  const cards=L.map((a,i)=>`
+   <div class="act" data-a="${i}">
+    <div class="act-h"><span class="num">${String(i+1).padStart(2,'0')}</span>
+     <select aria-label="Activity type" data-k="type">${ACT_TYPES.map(t=>`<option${a.type===t?' selected':''}>${t}</option>`).join('')}</select>
+     ${vchip('activities.'+i,a.v)}
+     <button type="button" class="btn small x" data-del="${i}" aria-label="Remove activity ${i+1}">Remove</button></div>
+    <div class="row3">
+     <div class="f"><label for="a${i}r">Position / leadership <span class="cnt" data-c="role">${a.role.length}/50</span></label><input id="a${i}r" data-k="role" value="${esc(a.role)}"></div>
+     <div class="f"><label for="a${i}o">Organization <span class="cnt" data-c="org">${a.org.length}/100</span></label><input id="a${i}o" data-k="org" value="${esc(a.org)}"></div>
+    </div>
+    <div class="f"><label for="a${i}d">What you did and the result</label><textarea id="a${i}d" data-k="desc">${esc(a.desc)}</textarea></div>
+    <div class="meters" data-m="${i}">${meters(a.desc)}</div>
+    <div class="row4">
+     <div class="f"><label for="a${i}g">Grades / years</label><input id="a${i}g" data-k="grades" value="${esc(a.grades)}"></div>
+     <div class="f"><label for="a${i}h">Hours per week</label><input id="a${i}h" type="number" min="0" max="80" data-k="hrs" value="${a.hrs}"></div>
+     <div class="f"><label for="a${i}w">Weeks per year</label><input id="a${i}w" type="number" min="0" max="52" data-k="wks" value="${a.wks}"></div>
+    </div>
+   </div>`).join('');
+  return `${isSchool?'<p class="hint">Write once. Waypass checks each platform’s limits: Common App allows 10 activities with 150-character descriptions, Coalition 8 with 255.</p>':'<p class="hint">Activities feed your résumé and CV. Start each line with what you did, then the result in numbers.</p>'}
+   <div class="items">${cards||'<div class="empty">No activities yet.</div>'}</div>
+   <div><button type="button" class="btn" id="addact">Add activity</button></div>`;
+}
+function meters(d){
+  const n=d.length;
+  return `<span class="${n<=150?'ok':'over'}">Common App ${n}/150</span><span class="${n<=255?'ok':'over'}">Coalition ${n}/255</span>`;
+}
+function renderMain(){
+  const p=S.p;
+  const html={
+   basics:basicsHTML(),
+   goals:goalsHTML(),
+   education:itemList('education',x=>`<b>${esc(x.school)}</b><div class="meta">${esc(x.level)} · ${esc(x.years)}</div><div class="meta">${esc(x.result)}</div>`,'No education yet.')+'<p class="hint">Grades are kept on their original scale. Waypass does not convert them unless a programme publishes its own conversion table.</p>',
+   tests:itemList('tests',x=>`<b>${esc(x.name)}: ${esc(x.score)}</b><div class="meta">${esc(x.sub)}</div><div class="meta">Taken ${esc(x.date)}${x.valid?' · valid until '+esc(x.valid):''}</div>`,'No tests yet.')+`<div><span class="lab">Languages</span><div class="chips" style="margin-top:6px">${p.languages.map(l=>`<span class="chip">${esc(l[0])} · ${esc(l[1])}</span>`).join('')||'—'}</div></div>`,
+   activities:actHTML(),
+   honors:itemList('honors',x=>`<b>${esc(x.title)}</b><div class="meta">${esc(x.level)} · ${esc(x.year)}</div>`,'No honors yet.'),
+   research:itemList('research',x=>`<b>${esc(x.title)}</b><div class="meta">${esc(x.role)} · ${esc(x.org)}</div><div class="meta">${esc(x.period)} · ${esc(x.output)}</div>`,'No research yet. School projects, science fairs and lab placements all count.'),
+   publications:itemList('publications',x=>`<b>${esc(x.title)}</b>`,'Nothing yet. Posters, conference talks and student-journal articles all count.'),
+   work:itemList('work',x=>`<b>${esc(x.title)}</b>`,'No jobs or internships yet.'),
+   skills:`<div class="chips">${p.skills.map(s=>`<span class="chip">${esc(s)}</span>`).join('')||'<span class="hint">No skills yet.</span>'}</div>`,
+   references:itemList('references',x=>`<b>${esc(x.name)}</b><div class="meta">${esc(x.role)} · ${esc(x.rel)}</div><div class="meta">${esc(x.status)}</div>`,'No recommenders yet.')+'<p class="hint">Waypass prepares notes for recommenders. The letter itself is written and sent by them.</p>'
+  };
+  const rank={req:0,opt:1,na:2};
+  const order=SECTIONS.slice().sort((a,b)=>rank[REL[S.stage][a[0]]]-rank[REL[S.stage][b[0]]]);
+  $('main').innerHTML=order.map(([id,t])=>secShell(id,t,html[id])).join('');
+}
+function strength(){
+  const rel=REL[S.stage];
+  const req=SECTIONS.filter(([id])=>rel[id]===R);
+  const done=req.filter(([id])=>DONE[id](S.p));
+  return {pct:req.length?Math.round(done.length/req.length*100):0,missing:req.filter(([id])=>!DONE[id](S.p))};
+}
+function checks(){
+  const p=S.p,out=[],a=age(),school=S.stage==='school';
+  if(a!=null&&a<18&&!p.consent) out.push(['warn','Under 18: record parent or guardian consent before uploading documents.']);
+  if(school){
+    const exp=2027+(12-(+p.grade));
+    if(+p.gradYear!==exp) out.push(['warn',`Grade ${p.grade} in 2026–27 usually graduates in ${exp}, but the profile says ${p.gradYear}. One of them is wrong.`]);
+    p.activities.forEach((x,i)=>{
+      if(x.desc.length>255) out.push(['warn',`Activity ${i+1}: ${x.desc.length} characters. Too long for both Common App (150) and Coalition (255).`]);
+      else if(x.desc.length>150) out.push(['warn',`Activity ${i+1}: ${x.desc.length} characters. Fits Coalition (255) but Common App cuts it at 150.`]);
+      if(x.role.length>50) out.push(['warn',`Activity ${i+1}: position is ${x.role.length}/50 characters.`]);
+      if(x.org.length>100) out.push(['warn',`Activity ${i+1}: organization is ${x.org.length}/100 characters.`]);
+    });
+    if(p.activities.length>10) out.push(['warn',`${p.activities.length} activities. Common App takes 10 and Coalition 8; rank the strongest first.`]);
+    if(p.honors.length>5) out.push(['info',`${p.honors.length} honors. Common App takes 5; the top 5 by level are used.`]);
+  }
+  const hrs=p.activities.reduce((s,x)=>s+(+x.hrs||0),0);
+  if(hrs>40) out.push(['warn',`Activities add up to ${hrs} hours a week. Readers notice totals that look unrealistic next to school.`]);
+  else if(p.activities.length) out.push(['ok',`Activities add up to ${hrs} hours a week.`]);
+  const start=new Date('2027-08-15');
+  p.tests.forEach(t=>{ if(t.valid && new Date(t.valid)<start) out.push(['warn',`${t.name} expires on ${t.valid}, before your planned start.`]); });
+  const all=['education','tests','activities','honors','research','references'].flatMap(k=>p[k]);
+  const selfN=all.filter(x=>x.v==='self').length;
+  if(selfN) out.push(['info',`${selfN} facts are self-reported. Attach a document or ask your counselor to confirm them.`]);
+  const hid=all.filter(x=>x.v==='hidden').length;
+  if(hid) out.push(['info',`${hid} facts are hidden and left out of every export.`]);
+  if(!out.some(x=>x[0]==='warn')) out.unshift(['ok','No conflicts found for this stage.']);
+  return out;
+}
+const ICON={ok:'✓',warn:'!',info:'i'};
+function renderRail(){
+  const s=strength();
+  $('pct').innerHTML=`${s.pct}% <small>of required sections</small>`;
+  $('bar').style.width=s.pct+'%';
+  $('missing').innerHTML=s.missing.length?s.missing.map(([id,t])=>`<li><span class="ic warn">!</span><span><b>${t}</b>: ${MISSING_TXT[id]}</span></li>`).join(''):'<li><span class="ic ok">✓</span><span>Every required section is filled for this stage.</span></li>';
+  $('checks').innerHTML=checks().map(([k,t])=>`<li><span class="ic ${k}">${ICON[k]}</span><span>${esc(t)}</span></li>`).join('');
+  const rel=REL[S.stage];
+  const gaps=SECTIONS.filter(([id])=>rel[id]!==N&&GROW[id]&&!DONE[id](S.p));
+  $('grow').innerHTML=gaps.length?gaps.map(([id,t])=>`<li><span class="ic info">→</span><span><b>${t}</b><div class="opp">${GROW[id]}</div></span></li>`).join(''):'<li><span class="ic ok">✓</span><span>No gaps for this stage. Look for opportunities that deepen your strongest activity.</span></li>';
+  $('exports').innerHTML=EXPORTS[S.stage].map(([k,t])=>`<button type="button" class="btn small" data-x="${k}">${t}</button>`).join('');
+  if(S.out&&!EXPORTS[S.stage].some(e=>e[0]===S.out)){S.out=null;$('outwrap').hidden=true;}
+  if(S.out) showExport(S.out);
+}
+function renderAll(){renderRibbon();renderHead();renderMain();renderRail();}
+
+/* ---------- exports (built only from profile facts) ---------- */
+const lvlRank={International:0,National:1,Regional:2,School:3};
+function gen(k){
+  const p=S.p, acts=shown(p.activities), hon=shown(p.honors).slice().sort((a,b)=>(lvlRank[a.level]??9)-(lvlRank[b.level]??9));
+  const edu=shown(p.education), tst=shown(p.tests), res=shown(p.research);
+  const L=[];
+  if(k==='commonapp'||k==='coalition'){
+    const lim=k==='commonapp'?150:255, max=k==='commonapp'?10:8;
+    acts.slice(0,max).forEach((a,i)=>{
+      const d=a.desc.length>lim?a.desc.slice(0,lim)+'  ⟵ cut at '+lim:a.desc;
+      L.push(`${i+1}. ${a.type}`,`   Position (${a.role.length}/50): ${a.role}`,`   Organization (${a.org.length}/100): ${a.org}`,`   Description (${Math.min(a.desc.length,lim)}/${lim}): ${d}`,`   Grades ${a.grades} · ${a.hrs} hr/wk · ${a.wks} wk/yr`,'');
+    });
+    if(acts.length>max) L.push(`${acts.length-max} more activities left out. Common App takes ${max}.`);
+    return [k==='commonapp'?'Common App activities':'Coalition activities',L.join('\n'),'Paste into the platform yourself. Waypass never logs in to your account.'];
+  }
+  if(k==='honors'){
+    hon.slice(0,5).forEach((h,i)=>L.push(`${i+1}. ${h.title} (${h.title.length}/100) · ${h.level} · ${h.year}`));
+    if(hon.length>5) L.push('',`${hon.length-5} lower-level honors left out.`);
+    return ['Honors (top 5)',L.join('\n'),'Ranked by level: international, national, regional, school.'];
+  }
+  const head=[p.name,[p.city,p.residence].filter(Boolean).join(', ')+(p.email?' · '+p.email:'')];
+  if(k==='actres'||k==='resume'||k==='cv'){
+    L.push(...head,'');
+    L.push('EDUCATION'); edu.forEach(e=>L.push(`${e.school} — ${e.level}, ${e.years}`,`  ${e.result}`)); L.push('');
+    if(k==='cv'&&res.length){L.push('RESEARCH'); res.forEach(r=>L.push(`${r.title}`,`  ${r.role}, ${r.org} · ${r.period}`,`  ${r.output}`)); L.push('');}
+    if(k==='cv'){L.push('PUBLICATIONS & TALKS'); const pub=shown(p.publications); if(pub.length) pub.forEach(x=>L.push(x.title)); else L.push('  [None yet. Add posters, talks or articles in your profile.]'); L.push('');}
+    if(hon.length){L.push('HONORS'); hon.forEach(h=>L.push(`${h.title} (${h.level}, ${h.year})`)); L.push('');}
+    L.push(k==='cv'?'ACTIVITIES & SERVICE':'EXPERIENCE & LEADERSHIP');
+    acts.forEach(a=>L.push(`${a.role}, ${a.org} · Grades ${a.grades}`,`  • ${a.desc}`));
+    if(k!=='cv'&&res.length) res.forEach(r=>L.push(`${r.role}, ${r.org} · ${r.period}`,`  • ${r.title}; ${r.output}`));
+    L.push('','SKILLS & LANGUAGES',`  ${p.skills.join(', ')}`,`  ${p.languages.map(l=>l[0]+' ('+l[1]+')').join(', ')}`);
+    if(tst.length) L.push(`  ${tst.map(t=>t.name+' '+t.score).join(', ')}`);
+    const title=k==='cv'?'Academic CV':k==='resume'?'Résumé':'Activity résumé';
+    return [title,L.join('\n'),'No photo, age or gender, as US norms expect. Formats differ by country; check what each programme asks for.'];
+  }
+  if(k==='linkedin'){
+    const top=acts[0], r=res[0];
+    const headline=[S.stage==='school'?`Grade ${p.grade} student`:'',p.goal.fields,top?top.role+', '+top.org:''].filter(Boolean).join(' · ');
+    L.push(`HEADLINE (${headline.length}/220)`,headline,'','ABOUT (draft from your facts, rewrite in your own voice)');
+    L.push(`I study at ${edu[0]?edu[0].school:'[school]'} and focus on ${p.goal.fields||'[field]'}.`);
+    if(top) L.push(`${top.desc}`);
+    if(r) L.push(`I also work on research: ${r.title} (${r.output}).`);
+    L.push(`Languages: ${p.languages.map(l=>l[0]).join(', ')}.`);
+    if(S.stage==='school') L.push('','Note: LinkedIn requires members to meet its minimum age. Check it before creating a profile.');
+    return ['LinkedIn draft',L.join('\n'),'Every sentence comes from a fact in your profile. Nothing is invented.'];
+  }
+  return ['',''];
+}
+function showExport(k){
+  const [t,txt,note]=gen(k);
+  S.out=k; $('outwrap').hidden=false; $('outtitle').textContent=t; $('out').textContent=txt; $('outnote').textContent=note||'';
+  document.querySelectorAll('#exports [data-x]').forEach(b=>b.classList.toggle('primary',b.dataset.x===k));
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{
+  const st=e.target.closest('.stage'); if(st){S.stage=st.dataset.s;save();renderAll();return;}
+  const v=e.target.closest('[data-v]'); if(v){e.preventDefault();const [k,i]=v.dataset.v.split('.');const it=S.p[k][+i];it.v=VSTATES[(VSTATES.indexOf(it.v)+1)%VSTATES.length];v.className='v '+it.v;v.textContent=VLABEL[it.v];save();renderRail();return;}
+  const x=e.target.closest('[data-x]'); if(x){showExport(x.dataset.x);return;}
+  const d=e.target.closest('[data-del]'); if(d){S.p.activities.splice(+d.dataset.del,1);save();renderMain();renderRail();return;}
+  if(e.target.id==='addact'){S.p.activities.push({type:'Other',role:'',org:'',desc:'',grades:'',hrs:0,wks:0,v:'self'});save();renderMain();renderRail();const n=S.p.activities.length-1;const el=document.getElementById('a'+n+'r');if(el)el.focus();return;}
+  if(e.target.id==='consentbtn'){S.p.consent=!S.p.consent;save();renderMain();renderRail();return;}
+  if(e.target.id==='reset'){S={stage:S.stage,p:clone(SAMPLE),out:null};$('outwrap').hidden=true;save();renderAll();return;}
+  if(e.target.id==='json'){S.out=null;$('outwrap').hidden=false;$('outtitle').textContent='Your data (JSON)';$('out').textContent=JSON.stringify(S.p,null,2);$('outnote').textContent='Everything Waypass holds about you, in one file.';document.querySelectorAll('#exports [data-x]').forEach(b=>b.classList.remove('primary'));return;}
+  if(e.target.id==='del'){$('delconfirm').hidden=false;return;}
+  if(e.target.id==='delno'){$('delconfirm').hidden=true;return;}
+  if(e.target.id==='startown'){S={stage:S.stage,p:clone(EMPTY),out:null};$('outwrap').hidden=true;save();renderAll();const f=document.getElementById('b-name');if(f)f.focus();return;}
+  if(e.target.id==='delyes'){S={stage:S.stage,p:clone(EMPTY),out:null};$('delconfirm').hidden=true;$('outwrap').hidden=true;save();renderAll();return;}
+  if(e.target.id==='copy'){const t=$('out').textContent;const sel=()=>{const r=document.createRange();r.selectNodeContents($('out'));const s=getSelection();s.removeAllRanges();s.addRange(r);};
+    try{navigator.clipboard.writeText(t).then(()=>{$('copy').textContent='Copied';setTimeout(()=>$('copy').textContent='Copy',1500)},sel);}catch(_){sel();}return;}
+});
+document.addEventListener('input',e=>{
+  const b=e.target.dataset.b;
+  if(b){
+    let val=e.target.value;
+    if(b==='citizenship') val=val.split(',').map(s=>s.trim()).filter(Boolean);
+    if(b==='grade'||b==='gradYear') val=+val;
+    if(b==='degree'||b==='degreeYear') val=val===''?null:+val;
+    S.p[b]=val; save(); renderHead(); renderRail();
+    if(b==='dob'){const box=$('consentbox');const a=age();if((a!=null&&a<18)!==!!box){renderMain();}}
+    return;
+  }
+  const card=e.target.closest('[data-a]');
+  if(card&&e.target.dataset.k){
+    const i=+card.dataset.a,k=e.target.dataset.k; let val=e.target.value;
+    if(k==='hrs'||k==='wks') val=+val||0;
+    S.p.activities[i][k]=val; save();
+    if(k==='desc') card.querySelector('[data-m]').innerHTML=meters(val);
+    if(k==='role'||k==='org'){const lim=k==='role'?50:100;const c=card.querySelector(`[data-c="${k}"]`);c.textContent=val.length+'/'+lim;c.classList.toggle('over',val.length>lim);}
+    renderRail();
+  }
+});
+document.addEventListener('change',e=>{if(e.target.dataset.b==='grade'){S.p.grade=+e.target.value;save();renderHead();renderRail();}});
+renderAll();
+</script>
+
+</body>
+</html>
