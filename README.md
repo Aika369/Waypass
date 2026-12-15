@@ -7,7 +7,7 @@ explains every answer.
 This repository is the first working version. It runs entirely in the browser, with no
 server and no build step.
 
-## What works today
+## What works today 
 
 | Page | What it does |
 | --- | --- |
